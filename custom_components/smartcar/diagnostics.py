@@ -18,7 +18,7 @@ from homeassistant.core import HomeAssistant
 from .const import CONF_APPLICATION_MANAGEMENT_TOKEN
 from .coordinator import SmartcarVehicleCoordinator
 from .management import webhook_health, webhook_id_matching_url
-from .webhooks import webhook_url_from_id
+from .webhooks import redact_webhook_url, webhook_url_from_id
 
 CONF_REFRESH_TOKEN = "refresh_token"  # noqa: S105
 CONF_VIN = "vin"
@@ -31,6 +31,9 @@ TO_REDACT = {
     CONF_APPLICATION_MANAGEMENT_TOKEN,
     CONF_REFRESH_TOKEN,
     CONF_VIN,
+    # the webhook id is the bearer secret that lets anyone post events to this
+    # instance; the webhook URL is redacted separately below.
+    CONF_WEBHOOK_ID,
 }
 
 
@@ -90,7 +93,9 @@ async def async_get_config_entry_diagnostics(
         async_redact_data(
             {
                 "entry": entry.as_dict(),
-                "webhook_url": webhook_url,
+                "webhook_url": (
+                    redact_webhook_url(webhook_url) if webhook_url else None
+                ),
                 "webhook_health": webhook_health_summary,
                 "last_webhook_meta": last_webhook_meta,
                 "data": {

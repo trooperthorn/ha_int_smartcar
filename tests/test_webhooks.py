@@ -19,6 +19,45 @@ from custom_components.smartcar.util import hmac_sha256_hexdigest
 from . import setup_added_integration
 
 
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        (
+            "http://10.10.10.10:8123/api/webhook/abc123",
+            "http://10.10.10.10:8123/api/webhook/**REDACTED**",
+        ),
+        ("https://hooks.nabu.casa/abc123", "https://hooks.nabu.casa/**REDACTED**"),
+        (
+            "https://hooks.nabu.casa/abc123/",
+            "https://hooks.nabu.casa/**REDACTED**",
+        ),
+        (
+            "https://user:pass@example.com/api/webhook/abc123?x=secret#frag",
+            "https://example.com/api/webhook/**REDACTED**",
+        ),
+        ("/api/webhook/abc123", "/api/webhook/**REDACTED**"),
+        ("abc123", "/**REDACTED**"),
+        ("https://example.com", "https://example.com/**REDACTED**"),
+    ],
+    ids=[
+        "local",
+        "cloudhook",
+        "trailing_slash",
+        "userinfo_query_fragment",
+        "relative",
+        "bare_id",
+        "no_path",
+    ],
+)
+def test_redact_webhook_url(url: str, expected: str) -> None:
+    """The secret last path segment never survives redaction."""
+    redacted = webhooks_module.redact_webhook_url(url)
+    assert redacted == expected
+    assert "abc123" not in redacted
+    assert "secret" not in redacted
+    assert "pass" not in redacted
+
+
 @pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
 @pytest.mark.parametrize("valid_signature", [True, False])
 async def test_webhook_does_not_log_management_token(

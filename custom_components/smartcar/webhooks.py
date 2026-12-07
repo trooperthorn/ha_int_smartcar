@@ -5,9 +5,11 @@ from http import HTTPStatus
 import json
 import logging
 from typing import Any, cast
+from urllib.parse import urlsplit, urlunsplit
 
 from aiohttp import web
 from homeassistant.components import cloud, webhook
+from homeassistant.components.diagnostics import REDACTED
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
@@ -29,6 +31,24 @@ async def webhook_url_from_id(hass: HomeAssistant, webhook_id: str) -> tuple[str
         cloudhook = False
 
     return webhook_url, cloudhook
+
+
+def redact_webhook_url(webhook_url: str) -> str:
+    """Replace the secret part of a webhook or cloudhook URL.
+
+    The last path segment of both a local webhook URL (`/api/webhook/<id>`) and
+    a Nabu Casa cloudhook URL is a bearer secret: anyone who has it can post
+    events to this instance. Scheme, host and the rest of the path are kept so
+    a log line or repair issue still shows where the URL points. Any user
+    info, query and fragment are dropped as well.
+
+    Returns:
+        The URL with its last path segment replaced by the redaction marker.
+    """
+    parts = urlsplit(webhook_url)
+    netloc = parts.netloc.rpartition("@")[2]
+    base, _, _ = parts.path.rstrip("/").rpartition("/")
+    return urlunsplit((parts.scheme, netloc, f"{base}/{REDACTED}", "", ""))
 
 
 def update_meta_coordinator_data[F: Callable[..., Any], ReturnT](fn: F) -> F:

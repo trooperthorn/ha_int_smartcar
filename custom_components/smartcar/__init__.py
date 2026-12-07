@@ -50,7 +50,7 @@ from .polling import PollProfile, presence_transition_wants_poll, resolve_settin
 from .services import async_setup_services
 from .types import APIVersion, SmartcarConfigEntry, SmartcarData
 from .util import api_version_for_client_id
-from .webhooks import handle_webhook, webhook_url_from_id
+from .webhooks import handle_webhook, redact_webhook_url, webhook_url_from_id
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -189,11 +189,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: SmartcarConfigEntry) -> 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     if CONF_WEBHOOK_ID in entry.data:
-        # the URL is not secret, but it is only useful with debug logging on,
-        # same as everything else in the webhook troubleshooting path.
+        # the last path segment (the webhook or cloudhook id) is a bearer
+        # secret: anyone holding it can post events to this instance. the log
+        # keeps the host and path so the line still shows where the receiver
+        # listens; the full URL is on the integration's Configure screen.
         _LOGGER.debug(
             "Registering webhook at url: %s",
-            (await webhook_url_from_id(hass, entry.data[CONF_WEBHOOK_ID]))[0],
+            redact_webhook_url(
+                (await webhook_url_from_id(hass, entry.data[CONF_WEBHOOK_ID]))[0]
+            ),
         )
         webhook.async_register(
             hass,
@@ -308,11 +312,14 @@ async def async_subscribe_vehicles(
     callback_url, _cloudhook = await webhook_url_from_id(hass, webhook_id)
     webhooks = await management.async_list_webhooks()
     seen_uris = _seen_callback_uris(webhooks)
-    # the cloudhook/webhook URL is not secret, but it is only useful with
-    # debug logging on, same as everything else in this troubleshooting path.
+    # every URL below is redacted before it reaches a log line or a repair
+    # issue: the last path segment of a webhook or cloudhook URL is a bearer
+    # secret, and the callback URIs on the application are this instance's
+    # (or another instance's) webhook URLs.
+    redacted_callback_url = redact_webhook_url(callback_url)
     _LOGGER.debug(
         "Smartcar webhook match: expected callback URL %s, seen: %s",
-        callback_url,
+        redacted_callback_url,
         seen_uris or "(none configured)",
     )
     target_webhook = webhook_id_matching_url(webhooks, callback_url)
@@ -324,7 +331,7 @@ async def async_subscribe_vehicles(
             "webhook(s) on this application currently point at: %s. A "
             "webhook pointed at another URL (for example the Smartcar "
             "Connect redirect) will never be verified by this instance",
-            callback_url,
+            redacted_callback_url,
             seen_uris or "(none configured)",
         )
         events.delete_issue(
@@ -344,7 +351,7 @@ async def async_subscribe_vehicles(
             translation_key="no_matching_webhook",
             translation_placeholders={
                 "title": entry.title,
-                "callback_url": callback_url,
+                "callback_url": redacted_callback_url,
                 "seen_callback_uris": seen_uris or "(none configured)",
             },
         )
@@ -381,13 +388,15 @@ def _seen_callback_uris(webhooks: list[dict]) -> str:
 
     Surfaced so a mismatch (for example the Smartcar Connect redirect saved
     into the webhook's own callback URI field, which verifies nothing) is
-    visible without a trip to the dashboard.
+    visible without a trip to the dashboard. Each URI is redacted, because a
+    callback URI on the application is a webhook URL whose last path segment
+    is a bearer secret; the host and path are enough to spot a mismatch.
 
     Returns:
-        A comma separated list of the distinct callback URIs seen.
+        A comma separated list of the distinct, redacted callback URIs seen.
     """
     uris = {
-        str(uri)
+        redact_webhook_url(str(uri))
         for webhook in webhooks
         if isinstance(attributes := webhook.get("attributes", {}), dict)
         and (uri := attributes.get("callbackUri") or attributes.get("url"))
@@ -506,9 +515,8 @@ async def async_remove_entry(hass: HomeAssistant, entry: SmartcarConfigEntry) ->
         cloud.async_active_subscription(hass) or entry.data.get(CONF_CLOUDHOOK, False)
     ):
         try:
-            _LOGGER.debug(
-                "Removing Smartcar cloudhook (%s)", entry.data[CONF_WEBHOOK_ID]
-            )
+            # the webhook id is the cloudhook's bearer secret; never log it.
+            _LOGGER.debug("Removing Smartcar cloudhook")
             await cloud.async_delete_cloudhook(hass, entry.data[CONF_WEBHOOK_ID])
         except cloud.CloudNotAvailable:
             pass

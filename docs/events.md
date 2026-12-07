@@ -66,7 +66,7 @@ not spam an event for an issue nobody ever saw.
 | `translation_key` | string | Which of the four issues this is. |
 | `severity` | string | The issue registry severity (`warning`, `error`, or `critical`). |
 | `entry_id` | string | The config entry the issue belongs to. |
-| `placeholders` | object | *(`smartcar_issue_raised` only.)* The issue's translation placeholders. A `callback_url` or `docs_url` placeholder that looks like a Nabu Casa cloudhook URL is reduced to its host; every other placeholder passes through unchanged. |
+| `placeholders` | object | *(`smartcar_issue_raised` only.)* The issue's translation placeholders. The `callback_url` and `seen_callback_uris` placeholders of `no_matching_webhook` already have each URL's last path segment (the webhook or cloudhook id) replaced by `**REDACTED**` in the repair issue itself. A `callback_url` or `docs_url` placeholder that looks like a Nabu Casa cloudhook URL is further reduced to its host; every other placeholder passes through unchanged. |
 
 ## Example automation
 
