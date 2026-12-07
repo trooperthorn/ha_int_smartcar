@@ -208,7 +208,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -332,7 +332,7 @@
       'fetched_at': '2025-05-09T17:27:26.712000+00:00',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_battery',
@@ -777,7 +777,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -1582,7 +1582,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Smartcar 784N Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.smartcar_784n_battery',
@@ -2072,7 +2072,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -2879,7 +2879,7 @@
       'fetched_at': '2025-05-09T17:27:26.712000+00:00',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_battery',
@@ -3750,7 +3750,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -3937,7 +3937,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_engine_oil',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -4348,7 +4348,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_charge_limit',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -4420,7 +4420,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_fuel_percent',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -4495,7 +4495,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_low_voltage_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -6118,7 +6118,7 @@
       <NumberEntityCapabilityAttribute.MIN: 'min'>: 50.0,
       <NumberEntityCapabilityAttribute.MODE: 'mode'>: <NumberMode.BOX: 'box'>,
       <NumberEntityCapabilityAttribute.STEP: 'step'>: 1.0,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'number.smartcar_784n_charge_limit',
@@ -6187,7 +6187,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Smartcar 784N Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.smartcar_784n_battery',
@@ -6364,7 +6364,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Smartcar 784N Engine Oil Life',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:oil-level',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.smartcar_784n_engine_oil_life',
@@ -6466,7 +6466,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Smartcar 784N Fuel Percent',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:gas-station',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.smartcar_784n_fuel_percent',
@@ -6528,7 +6528,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Smartcar 784N Low Voltage Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.smartcar_784n_low_voltage_battery',
@@ -7412,7 +7412,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -7599,7 +7599,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09_engine_oil',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -8010,7 +8010,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09_charge_limit',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -8082,7 +8082,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09_fuel_percent',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -8157,7 +8157,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09_low_voltage_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -9716,7 +9716,7 @@
       <NumberEntityCapabilityAttribute.MIN: 'min'>: 50.0,
       <NumberEntityCapabilityAttribute.MODE: 'mode'>: <NumberMode.BOX: 'box'>,
       <NumberEntityCapabilityAttribute.STEP: 'step'>: 1.0,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'number.smartcar_784n_charge_limit',
@@ -9787,7 +9787,7 @@
       'fetched_at': '2026-06-30T00:03:53.743000+00:00',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Smartcar 784N Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.smartcar_784n_battery',
@@ -9968,7 +9968,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Smartcar 784N Engine Oil Life',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:oil-level',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.smartcar_784n_engine_oil_life',
@@ -10072,7 +10072,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Smartcar 784N Fuel Percent',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:gas-station',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.smartcar_784n_fuel_percent',
@@ -10134,7 +10134,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Smartcar 784N Low Voltage Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.smartcar_784n_low_voltage_battery',
@@ -10987,7 +10987,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -11174,7 +11174,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_engine_oil',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -11585,7 +11585,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_charge_limit',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -11657,7 +11657,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_fuel_percent',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -11732,7 +11732,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_low_voltage_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -13357,7 +13357,7 @@
       <NumberEntityCapabilityAttribute.MIN: 'min'>: 50.0,
       <NumberEntityCapabilityAttribute.MODE: 'mode'>: <NumberMode.BOX: 'box'>,
       <NumberEntityCapabilityAttribute.STEP: 'step'>: 1.0,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'number.vw_id_4_charge_limit',
@@ -13428,7 +13428,7 @@
       'fetched_at': '2025-05-09T17:27:26.712000+00:00',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_battery',
@@ -13609,7 +13609,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Engine Oil Life',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:oil-level',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_engine_oil_life',
@@ -13711,7 +13711,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Fuel Percent',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:gas-station',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_fuel_percent',
@@ -13773,7 +13773,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Low Voltage Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_low_voltage_battery',
@@ -14619,7 +14619,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -14806,7 +14806,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09_engine_oil',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -15181,7 +15181,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09_charge_limit',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -15292,7 +15292,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09_low_voltage_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -16715,7 +16715,7 @@
       <NumberEntityCapabilityAttribute.MIN: 'min'>: 50.0,
       <NumberEntityCapabilityAttribute.MODE: 'mode'>: <NumberMode.BOX: 'box'>,
       <NumberEntityCapabilityAttribute.STEP: 'step'>: 1.0,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'number.vw_id_4_charge_limit',
@@ -16786,7 +16786,7 @@
       'fetched_at': '2026-06-30T00:03:53.743000+00:00',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_battery',
@@ -16965,7 +16965,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Engine Oil Life',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:oil-level',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_engine_oil_life',
@@ -17083,7 +17083,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Low Voltage Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_low_voltage_battery',
@@ -17928,7 +17928,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -18115,7 +18115,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_engine_oil',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -18526,7 +18526,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_charge_limit',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -18598,7 +18598,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_fuel_percent',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -18673,7 +18673,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_low_voltage_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -20296,7 +20296,7 @@
       <NumberEntityCapabilityAttribute.MIN: 'min'>: 50.0,
       <NumberEntityCapabilityAttribute.MODE: 'mode'>: <NumberMode.BOX: 'box'>,
       <NumberEntityCapabilityAttribute.STEP: 'step'>: 1.0,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'number.vw_id_4_charge_limit',
@@ -20355,7 +20355,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_battery',
@@ -20532,7 +20532,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Engine Oil Life',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:oil-level',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_engine_oil_life',
@@ -20634,7 +20634,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Fuel Percent',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:gas-station',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_fuel_percent',
@@ -20696,7 +20696,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Low Voltage Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_low_voltage_battery',
@@ -21543,7 +21543,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -21730,7 +21730,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_engine_oil',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -22141,7 +22141,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_charge_limit',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -22213,7 +22213,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_fuel_percent',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -22288,7 +22288,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_low_voltage_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -23911,7 +23911,7 @@
       <NumberEntityCapabilityAttribute.MIN: 'min'>: 50.0,
       <NumberEntityCapabilityAttribute.MODE: 'mode'>: <NumberMode.BOX: 'box'>,
       <NumberEntityCapabilityAttribute.STEP: 'step'>: 1.0,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'number.vw_id_4_charge_limit',
@@ -23970,7 +23970,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_battery',
@@ -24147,7 +24147,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Engine Oil Life',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:oil-level',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_engine_oil_life',
@@ -24249,7 +24249,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Fuel Percent',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:gas-station',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_fuel_percent',
@@ -24311,7 +24311,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Low Voltage Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_low_voltage_battery',
@@ -25158,7 +25158,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -25345,7 +25345,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_engine_oil',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -25756,7 +25756,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_charge_limit',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -25828,7 +25828,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_fuel_percent',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -25903,7 +25903,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_low_voltage_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -27526,7 +27526,7 @@
       <NumberEntityCapabilityAttribute.MIN: 'min'>: 50.0,
       <NumberEntityCapabilityAttribute.MODE: 'mode'>: <NumberMode.BOX: 'box'>,
       <NumberEntityCapabilityAttribute.STEP: 'step'>: 1.0,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'number.vw_id_4_charge_limit',
@@ -27585,7 +27585,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_battery',
@@ -27762,7 +27762,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Engine Oil Life',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:oil-level',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_engine_oil_life',
@@ -27864,7 +27864,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Fuel Percent',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:gas-station',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_fuel_percent',
@@ -27926,7 +27926,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Low Voltage Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_low_voltage_battery',
@@ -28773,7 +28773,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -28960,7 +28960,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_engine_oil',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -29371,7 +29371,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_charge_limit',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -29443,7 +29443,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_fuel_percent',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -29518,7 +29518,7 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_low_voltage_battery_level',
-      'unit_of_measurement': '%',
+      'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     EntityRegistryEntrySnapshot({
       'aliases': list([
@@ -31141,7 +31141,7 @@
       <NumberEntityCapabilityAttribute.MIN: 'min'>: 50.0,
       <NumberEntityCapabilityAttribute.MODE: 'mode'>: <NumberMode.BOX: 'box'>,
       <NumberEntityCapabilityAttribute.STEP: 'step'>: 1.0,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'number.vw_id_4_charge_limit',
@@ -31200,7 +31200,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_battery',
@@ -31377,7 +31377,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Engine Oil Life',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:oil-level',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_engine_oil_life',
@@ -31479,7 +31479,7 @@
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Fuel Percent',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:gas-station',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_fuel_percent',
@@ -31541,7 +31541,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Low Voltage Battery',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
-      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
     'context': <ANY>,
     'entity_id': 'sensor.vw_id_4_low_voltage_battery',
