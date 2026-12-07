@@ -55,7 +55,7 @@ class SmartcarEntity[ValueT, RawValueT](
         self._attr_device_info = {"identifiers": {(DOMAIN, device_id)}}
 
     @property
-    def _description(self) -> "SmartcarEntityDescription":
+    def _description(self) -> SmartcarEntityDescription:
         """The description, narrowed to this integration's own type.
 
         Every platform redeclares entity_description as its own subclass, so

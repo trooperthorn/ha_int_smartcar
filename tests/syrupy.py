@@ -3,7 +3,7 @@
 from typing import Any
 
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.syrupy import (
+from pytest_homeassistant.syrupy import (
     HomeAssistantSnapshotExtension,
     HomeAssistantSnapshotSerializer,
 )
