@@ -3,19 +3,157 @@
 import copy
 import datetime as dt
 import logging
+import ssl
+import time
+from typing import Any
 
+from aiohttp import ClientConnectionError, ClientConnectorCertificateError
+from aiohttp.client_reqrep import ConnectionKey
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers.update_coordinator import UpdateFailedUnreachable
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.smartcar import (
     coordinator as coordinator_module,
     webhooks as webhooks_module,
 )
-from custom_components.smartcar.const import DOMAIN
+from custom_components.smartcar.const import DOMAIN, OAUTH2_TOKEN, OAUTH2_TOKEN_LEGACY
+from custom_components.smartcar.coordinator import SmartcarVehicleCoordinator
+from custom_components.smartcar.types import APIVersion
 
-from . import setup_integration
+from . import MOCK_API_ENDPOINT, MOCK_API_ENDPOINT_LEGACY, setup_integration
+
+
+def _certificate_error() -> ClientConnectorCertificateError:
+    """Return the error aiohttp raises for a certificate that fails verification."""
+    key = ConnectionKey(
+        host="test.local",
+        port=443,
+        is_ssl=True,
+        ssl=True,
+        proxy=None,
+        proxy_auth=None,
+        proxy_headers_hash=None,
+        server_hostname=None,
+    )
+    return ClientConnectorCertificateError(
+        key, ssl.SSLCertVerificationError(1, "certificate verify failed")
+    )
+
+
+def _coordinator_records(
+    caplog: pytest.LogCaptureFixture, coordinator: SmartcarVehicleCoordinator
+) -> list[logging.LogRecord]:
+    """Return what the coordinator logged at info level or above."""
+    return [
+        record
+        for record in caplog.records
+        if record.name == coordinator.logger.name and record.levelno >= logging.INFO
+    ]
+
+
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+@pytest.mark.parametrize("client_id_version", ["v2", "v3"])
+@pytest.mark.parametrize(
+    ("error", "unreachable"),
+    [
+        pytest.param(ClientConnectionError("Cannot connect"), True, id="connection"),
+        pytest.param(TimeoutError(), True, id="timeout"),
+        pytest.param(_certificate_error(), False, id="certificate"),
+    ],
+)
+async def test_update_is_unreachable_only_without_an_answer(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    vehicle: dict,
+    aioclient_mock: AiohttpClientMocker,
+    caplog: pytest.LogCaptureFixture,
+    client_id_version: APIVersion,
+    error: Exception,
+    unreachable: bool,
+) -> None:
+    """A timeout or a connection error logs once at info, a TLS failure at error."""
+    await setup_integration(hass, mock_config_entry)
+    coordinator = next(iter(mock_config_entry.runtime_data.coordinators.values()))
+
+    aioclient_mock.clear_requests()
+    if client_id_version == "v2":
+        aioclient_mock.post(
+            f"{MOCK_API_ENDPOINT_LEGACY}/vehicles/{vehicle['id']}/batch", exc=error
+        )
+    else:
+        aioclient_mock.get(
+            f"{MOCK_API_ENDPOINT}/vehicles/{vehicle['id']}/signals", exc=error
+        )
+
+    caplog.set_level(logging.INFO)
+    caplog.clear()
+    await coordinator.async_refresh()
+
+    assert not coordinator.last_update_success
+    assert (
+        isinstance(coordinator.last_exception, UpdateFailedUnreachable) is unreachable
+    )
+    [record] = _coordinator_records(caplog, coordinator)
+    assert record.levelno == (logging.INFO if unreachable else logging.ERROR)
+    assert ("Smartcar could not be reached" in record.getMessage()) is unreachable
+
+
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+@pytest.mark.parametrize("client_id_version", ["v2", "v3"])
+@pytest.mark.parametrize(
+    ("token_response", "unreachable"),
+    [
+        pytest.param(
+            {"exc": ClientConnectionError("Cannot connect")}, True, id="no_response"
+        ),
+        pytest.param({"exc": TimeoutError()}, True, id="timeout"),
+        pytest.param({"exc": _certificate_error()}, False, id="certificate"),
+        pytest.param(
+            {"json": {"token_type": "Bearer", "expires_in": 3600}},
+            False,
+            id="no_access_token",
+        ),
+    ],
+)
+async def test_token_refresh_is_unreachable_only_without_an_answer(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    vehicle: dict,
+    aioclient_mock: AiohttpClientMocker,
+    caplog: pytest.LogCaptureFixture,
+    client_id_version: APIVersion,
+    token_response: dict[str, Any],
+    unreachable: bool,
+) -> None:
+    """A token endpoint that gives no answer is unreachable, an unusable one is not."""
+    await setup_integration(hass, mock_config_entry)
+    coordinator = next(iter(mock_config_entry.runtime_data.coordinators.values()))
+
+    token = {**mock_config_entry.data["token"], "expires_at": time.time() - 10}
+    hass.config_entries.async_update_entry(
+        mock_config_entry, data={**mock_config_entry.data, "token": token}
+    )
+    aioclient_mock.clear_requests()
+    aioclient_mock.post(
+        OAUTH2_TOKEN_LEGACY if client_id_version == "v2" else OAUTH2_TOKEN,
+        **token_response,
+    )
+
+    caplog.set_level(logging.INFO)
+    caplog.clear()
+    await coordinator.async_refresh()
+
+    assert not coordinator.last_update_success
+    assert (
+        isinstance(coordinator.last_exception, UpdateFailedUnreachable) is unreachable
+    )
+    [record] = _coordinator_records(caplog, coordinator)
+    assert record.levelno == (logging.INFO if unreachable else logging.ERROR)
+    assert ("Smartcar could not be reached" in record.getMessage()) is unreachable
 
 
 @pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
