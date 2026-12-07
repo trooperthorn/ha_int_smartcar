@@ -131,6 +131,33 @@ async def test_charging_limit(
 
 
 @pytest.mark.usefixtures("enable_all_entities")
+@pytest.mark.parametrize("client_id_version", ["v3"])
+@pytest.mark.parametrize(
+    ("api_response_type", "expected_state"),
+    [("ok", "80"), ("active_limit_only", "90")],
+)
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+async def test_charging_limit_from_active_limit(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    vehicle: AsyncMock,
+    expected_state: str,
+) -> None:
+    """Test charging limit falls back to `activeLimit` when `values` is empty.
+
+    Ported from upstream 92a6b3f. Some vehicles (the VW ID.7, for one) send
+    `{"values": [], "activeLimit": 90, "unit": "percent"}`; a global limit in
+    `values` still wins when one is present.
+    """
+
+    await setup_integration(hass, mock_config_entry)
+
+    number_state = hass.states.get("number.vw_id_4_charge_limit")
+    assert number_state is not None
+    assert number_state.state == expected_state
+
+
+@pytest.mark.usefixtures("enable_all_entities")
 @pytest.mark.parametrize("platform", [Platform.NUMBER])
 @pytest.mark.parametrize(
     "vehicle_fixture", ["vw_id_4", "jaguar_ipace", "byd_seal", "polestar_2"]
