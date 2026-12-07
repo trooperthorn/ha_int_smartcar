@@ -2,6 +2,47 @@
 
 Dated decisions, each with the alternative that was rejected and why.
 
+## 2026-12-07: two upstream fixes ported by hand from wbyoung/smartcar
+
+The fork's coordinator, entity layout and webhook troubleshooting path have
+diverged far enough from upstream that a merge or cherry-pick does not apply,
+so these were ported by hand onto the fork's own code and tests.
+
+- Upstream 92a6b3f (with the snapshot update in 3977e6e): the charge limit
+  number falls back to `charge-chargelimits.activeLimit` when `values` holds
+  no global unconditional limit. Some vehicles (the VW ID.7, and the Jaguar
+  I-PACE and Polestar 2 webhook fixtures in this repository) send
+  `{"values": [], "activeLimit": 90, "unit": "percent"}`, and the entity was
+  unavailable for them. The coordinator's percent conversion rescales only
+  `values`, so `activeLimit` is still a whole percent and is used as is.
+- Upstream 092954e: `redact_webhook_url` in `webhooks.py` replaces the last
+  path segment of a webhook or cloudhook URL with `**REDACTED**`. That segment
+  is a bearer secret: anyone holding it can post events to the instance. The
+  fork's comments called the URL "not secret", which was wrong. Upstream
+  redacted one log line; the fork exposed the URL or id in more places, and
+  all of them are now redacted: the `Registering webhook` debug line, the
+  `Smartcar webhook match` debug line and the no-match warning (the expected
+  URL and every callback URI read from the application), the
+  `no_matching_webhook` repair issue placeholders (and so the
+  `smartcar_issue_raised` event), the `Removing Smartcar cloudhook` debug
+  line (which logged the bare id), and the diagnostics dump (`webhook_url`,
+  and `webhook_id` in the entry data, which `TO_REDACT` did not cover).
+
+Rejected alternative: keep the full URL in the `no_matching_webhook` repair
+issue because the user needs it to fix the dashboard. Repair issues are
+persisted in `.storage`, screenshotted into bug reports and copied onto the
+bus by `smartcar_issue_raised`; the full URL is already shown, to an admin
+only, on the integration's Configure screen, and the repair text now points
+there. The config and options flow screens still show the full URL, because
+pasting it into the Smartcar dashboard is their purpose.
+
+Not ported, because the fork already covers them differently: the
+deprecated config entry reloading fix, the v3 VIN signal 404 fix, the
+permission error log level, and the minimum Home Assistant version. Upstream's
+read-only door lock binary sensor (a36d4f9) was not ported either; the fork
+has no equivalent yet (the `lock` entity needs both `read_security` and
+`control_security`), and adding one is a feature for a separate change.
+
 ## 2026-09-22: release-drafter removed in favor of merge-driven CalVer releases
 
 `release-drafter` ran on every push to `main` and failed on every one of
