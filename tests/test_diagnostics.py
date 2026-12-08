@@ -107,7 +107,12 @@ async def test_entry_diagnostics_metadata(
 @pytest.mark.parametrize("vehicle_fixture", ["jaguar_ipace"])
 @pytest.mark.parametrize(
     ("delivery", "expected_status"),
-    [("accepted", 204), ("bad_signature", 401), ("invalid_json", 400)],
+    [
+        ("accepted", 204),
+        ("bad_signature", 401),
+        ("invalid_json", 400),
+        ("test_mode_other_vehicle", 202),
+    ],
 )
 async def test_entry_diagnostics_carry_no_identifiers(
     hass: HomeAssistant,
@@ -132,6 +137,18 @@ async def test_entry_diagnostics_carry_no_identifiers(
         if signal["code"] == "location-preciselocation"
     )
     user_id = payload["data"]["user"]["id"]
+    # a vehicle id this entry does not know, so the by-value backstop, which
+    # only knows the entry's own identifiers, cannot catch it.
+    other_vehicle_id = "00000000-0000-4000-8000-0000000000aa"
+
+    if delivery == "test_mode_other_vehicle":
+        # a TEST delivery is answered with the vehicle object it named, and
+        # that response is kept in the diagnostics metadata.
+        payload["meta"] = {**payload["meta"], "mode": "TEST"}
+        payload["data"]["vehicle"] = {
+            **payload["data"]["vehicle"],
+            "id": other_vehicle_id,
+        }
 
     mock_config_entry.add_to_hass(hass)
     hass.config_entries.async_update_entry(
@@ -177,6 +194,7 @@ async def test_entry_diagnostics_carry_no_identifiers(
         payload["meta"]["webhookId"],
         json.dumps(location["latitude"]),
         json.dumps(location["longitude"]),
+        other_vehicle_id,
         webhook_id,
         webhook_url,
     ):

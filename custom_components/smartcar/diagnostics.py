@@ -10,6 +10,7 @@ identifiers.
 """
 
 from collections.abc import Mapping
+import contextlib
 from http import HTTPStatus
 import json
 from typing import Any, cast
@@ -82,6 +83,17 @@ async def async_get_config_entry_diagnostics(
 
     meta_coordinator = entry.runtime_data.meta_coordinator
     metadata = {**meta_coordinator.data}
+
+    if isinstance(response_data := metadata.get("last_webhook_response"), dict):
+        # a TEST delivery is answered with the vehicle object it named, which
+        # may be a vehicle this entry does not know, so the by-value backstop
+        # below cannot catch its id. the response gets the same redaction by
+        # meaning as the request it answers.
+        with contextlib.suppress(KeyError, TypeError, json.JSONDecodeError):
+            metadata["last_webhook_response"] = {
+                **response_data,
+                "data": _redact_webhook_copy(json.loads(response_data["data"])),
+            }
 
     if "last_webhook_request" in metadata:
         response = metadata.get("last_webhook_response", {})
