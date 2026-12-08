@@ -27,8 +27,8 @@ from . import setup_added_integration
     ("url", "expected"),
     [
         (
-            "http://10.10.10.10:8123/api/webhook/abc123",
-            "http://10.10.10.10:8123/api/webhook/**REDACTED**",
+            "http://192.0.2.10:8123/api/webhook/abc123",
+            "http://192.0.2.10:8123/api/webhook/**REDACTED**",
         ),
         ("https://hooks.nabu.casa/abc123", "https://hooks.nabu.casa/**REDACTED**"),
         (
