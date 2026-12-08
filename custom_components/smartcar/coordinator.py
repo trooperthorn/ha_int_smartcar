@@ -11,15 +11,24 @@ import logging
 import numbers
 from typing import Any, Literal
 
-from aiohttp import ClientError, ClientResponseError
+from aiohttp import (
+    ClientConnectionError,
+    ClientError,
+    ClientResponseError,
+    ClientSSLError,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.exceptions import (
+    ConfigEntryAuthFailed,
+    OAuth2TokenRequestConnectionError,
+)
 from homeassistant.helpers import entity_registry as er, issue_registry as ir
 from homeassistant.helpers.update_coordinator import (
     CoordinatorEntity,
     DataUpdateCoordinator,
     UpdateFailed,
+    UpdateFailedUnreachable,
 )
 from homeassistant.util import dt as dt_util
 
@@ -96,6 +105,31 @@ class DatapointConfig:
         endpoint_v2 = self.endpoint_v2
         assert endpoint_v2 is not None
         return endpoint_v2.strip("/").replace("/", "_")
+
+
+def _unanswered(err: BaseException) -> bool:
+    """Whether a request failed without Smartcar answering it.
+
+    A timeout, or a connection that could not be made or was dropped, means
+    Smartcar could not be reached. A TLS failure, a certificate that fails
+    verification included, is an answer that could not be trusted, so it stays
+    an error.
+
+    Returns:
+        True when the error means Smartcar could not be reached.
+    """
+    return isinstance(err, TimeoutError | ClientConnectionError) and not isinstance(
+        err, ClientSSLError
+    )
+
+
+def _error_placeholders(err: BaseException) -> dict[str, str]:
+    """Name an error for a translated message, even one with no text.
+
+    Returns:
+        The placeholders for the message.
+    """
+    return {"error": str(err) or type(err).__name__}
 
 
 def _tire_pressure_merge_v2(current: dict, update: dict) -> dict:
@@ -1144,6 +1178,10 @@ class SmartcarVehicleCoordinator(DataUpdateCoordinator):
             ConfigEntryAuthFailed: If an authentication failure occurs.
             ClientResponseError: If the update fails for any reason.
             UpdateFailed: If the update fails to provide the proper response.
+            UpdateFailedUnreachable: If Smartcar could not be reached.
+            ClientConnectionError: If a TLS failure ends the request.
+            OAuth2TokenRequestConnectionError: If the token endpoint answers
+                without a usable token, or fails TLS.
         """
 
         batch_requests = self._batch_process()
@@ -1238,6 +1276,28 @@ class SmartcarVehicleCoordinator(DataUpdateCoordinator):
             }:
                 raise ConfigEntryAuthFailed from exception
             raise
+        except TimeoutError as exception:
+            raise UpdateFailedUnreachable(
+                translation_domain=DOMAIN,
+                translation_key="update_unreachable",
+                translation_placeholders=_error_placeholders(exception),
+            ) from exception
+        except (ClientConnectionError, OAuth2TokenRequestConnectionError) as exception:
+            # core raises the token error from the aiohttp error when the token
+            # endpoint gave no answer, and without a cause when its answer held
+            # no usable token. only the first means Smartcar was unreachable.
+            cause = (
+                exception.__cause__
+                if isinstance(exception, OAuth2TokenRequestConnectionError)
+                else exception
+            )
+            if cause is None or not _unanswered(cause):
+                raise
+            raise UpdateFailedUnreachable(
+                translation_domain=DOMAIN,
+                translation_key="update_unreachable",
+                translation_placeholders=_error_placeholders(cause),
+            ) from exception
 
         if response.status in {
             HTTPStatus.TOO_MANY_REQUESTS,

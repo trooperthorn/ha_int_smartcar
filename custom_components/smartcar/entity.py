@@ -8,7 +8,9 @@ from typing import Any, Literal, Self, cast
 
 from aiohttp import ClientError, ClientResponse, ClientResponseError
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
+from homeassistant.core import callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import EntityDescription
 from homeassistant.helpers.restore_state import (
     ExtraStoredData,
@@ -52,10 +54,10 @@ class SmartcarEntity[ValueT, RawValueT](
 
         self.entity_description = description
         self._attr_unique_id = f"{device_id}_{description.key}"
-        self._attr_device_info = {"identifiers": {(DOMAIN, device_id)}}
+        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, device_id)})
 
     @property
-    def _description(self) -> "SmartcarEntityDescription":
+    def _description(self) -> SmartcarEntityDescription:
         """The description, narrowed to this integration's own type.
 
         Every platform redeclares entity_description as its own subclass, so
@@ -138,6 +140,16 @@ class SmartcarEntity[ValueT, RawValueT](
             extra_data_dict.pop("raw_value")
 
             self._inject_raw_value(extra_data_raw_value, extra_data_dict)
+
+    @callback
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Opt in to in-place entity_id changes.
+
+        async_added_to_hass only restores the last state, which core moves to
+        the new entity_id, and the coordinator batches requests by description
+        key, so nothing here is keyed on the entity_id.
+        """
+        super().async_entity_id_changed(old_entity_id)
 
     @property
     def extra_restore_state_data(self) -> ExtraStoredData | None:

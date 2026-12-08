@@ -17,8 +17,8 @@ from homeassistant.const import CONF_ACCESS_TOKEN, CONF_TOKEN, CONF_WEBHOOK_ID
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.config_entry_oauth2_flow import (
+    AbstractOAuth2BaseImplementation,
     AbstractOAuth2FlowHandler,
-    AbstractOAuth2Implementation,
     LocalOAuth2Implementation,
     async_get_config_entry_implementation,
 )
@@ -35,7 +35,7 @@ from homeassistant.helpers.selector import (
     TextSelectorConfig,
     TextSelectorType,
 )
-import voluptuous as vol
+import probatio
 
 from . import populate_entry_data, vehicle_vins_in_use
 from .auth_impl import AccessTokenAuthImpl
@@ -85,13 +85,13 @@ _LOGGER = logging.getLogger(__name__)
 CONF_USE_WEBHOOKS = "use_webhooks"
 
 GENERAL_CONFIGURATION_SCHEMA = {
-    vol.Optional(CONF_APPLICATION_ID): TextSelector(
+    probatio.Optional(CONF_APPLICATION_ID): TextSelector(
         config=TextSelectorConfig(type=TextSelectorType.TEXT)
     ),
-    vol.Optional(CONF_APPLICATION_MANAGEMENT_TOKEN): TextSelector(
+    probatio.Optional(CONF_APPLICATION_MANAGEMENT_TOKEN): TextSelector(
         config=TextSelectorConfig(type=TextSelectorType.TEXT)
     ),
-    vol.Required(CONF_USE_WEBHOOKS, default=True): bool,
+    probatio.Required(CONF_USE_WEBHOOKS, default=True): bool,
 }
 BASE_DESCRIPTION_PLACEHOLDERS = {
     "webhook_url": "webhooks-not-enabled",
@@ -101,40 +101,44 @@ BASE_DESCRIPTION_PLACEHOLDERS = {
 
 
 POLLING_SCHEMA = {
-    vol.Required(CONF_POLL_PROFILE, default=DEFAULT_PROFILE): SelectSelector(
+    probatio.Required(CONF_POLL_PROFILE, default=DEFAULT_PROFILE): SelectSelector(
         SelectSelectorConfig(
             options=[profile.value for profile in PollProfile],
             translation_key="poll_profile",
             mode=SelectSelectorMode.DROPDOWN,
         )
     ),
-    vol.Optional(CONF_POLL_INTERVAL_HOURS, default=6): NumberSelector(
+    probatio.Optional(CONF_POLL_INTERVAL_HOURS, default=6): NumberSelector(
         NumberSelectorConfig(min=1, max=168, step=1, mode=NumberSelectorMode.BOX)
     ),
-    vol.Optional(CONF_PRESENCE_ENTITIES, default=list): EntitySelector(
+    probatio.Optional(CONF_PRESENCE_ENTITIES, default=list): EntitySelector(
         EntitySelectorConfig(domain=["person", "device_tracker"], multiple=True)
     ),
-    vol.Optional(CONF_POLL_ON_LEAVE_HOME, default=True): bool,
-    vol.Optional(CONF_POLL_ON_ARRIVE_HOME, default=False): bool,
-    vol.Optional(CONF_LOW_BATTERY, default=DEFAULT_LOW_BATTERY): NumberSelector(
+    probatio.Optional(CONF_POLL_ON_LEAVE_HOME, default=True): bool,
+    probatio.Optional(CONF_POLL_ON_ARRIVE_HOME, default=False): bool,
+    probatio.Optional(CONF_LOW_BATTERY, default=DEFAULT_LOW_BATTERY): NumberSelector(
         NumberSelectorConfig(min=0, max=100, step=5, mode=NumberSelectorMode.SLIDER)
     ),
-    vol.Optional(CONF_DAILY_EVENT_CAP, default=DEFAULT_DAILY_EVENT_CAP): NumberSelector(
+    probatio.Optional(
+        CONF_DAILY_EVENT_CAP, default=DEFAULT_DAILY_EVENT_CAP
+    ): NumberSelector(
         NumberSelectorConfig(min=0, max=24, step=1, mode=NumberSelectorMode.BOX)
     ),
-    vol.Optional(CONF_MONTHLY_BUDGET, default=DEFAULT_MONTHLY_BUDGET): NumberSelector(
+    probatio.Optional(
+        CONF_MONTHLY_BUDGET, default=DEFAULT_MONTHLY_BUDGET
+    ): NumberSelector(
         NumberSelectorConfig(min=10, max=100000, step=10, mode=NumberSelectorMode.BOX)
     ),
-    vol.Optional(CONF_BUDGET_RESERVE, default=DEFAULT_RESERVE): NumberSelector(
+    probatio.Optional(CONF_BUDGET_RESERVE, default=DEFAULT_RESERVE): NumberSelector(
         NumberSelectorConfig(min=0, max=1000, step=5, mode=NumberSelectorMode.BOX)
     ),
-    vol.Optional(CONF_AUTO_SUBSCRIBE, default=True): bool,
+    probatio.Optional(CONF_AUTO_SUBSCRIBE, default=True): bool,
 }
 
 
 def _validate_general_configuration_input(
     user_input: dict[str, Any],
-    flow_impl: AbstractOAuth2Implementation,
+    flow_impl: AbstractOAuth2BaseImplementation,
     errors: dict[str, str],
 ) -> None:
     application_id = user_input.get(CONF_APPLICATION_ID)
@@ -276,7 +280,7 @@ class SmartcarOAuth2FlowHandler(AbstractOAuth2FlowHandler, domain=DOMAIN):
         return self.async_show_form(
             step_id="webhooks",
             data_schema=self.add_suggested_values_to_schema(
-                vol.Schema(GENERAL_CONFIGURATION_SCHEMA),
+                probatio.Schema(GENERAL_CONFIGURATION_SCHEMA),
                 _add_dynamic_values_to_entry_data(self._initial_data())
                 if user_input is None
                 else user_input,
@@ -508,7 +512,7 @@ class SmartcarOptionsFlow(OptionsFlow):
         return self.async_show_form(
             step_id="polling",
             data_schema=self.add_suggested_values_to_schema(
-                vol.Schema(POLLING_SCHEMA), options
+                probatio.Schema(POLLING_SCHEMA), options
             ),
             last_step=False,
             description_placeholders={
@@ -590,7 +594,7 @@ class SmartcarOptionsFlow(OptionsFlow):
         return self.async_show_form(
             step_id="webhooks",
             data_schema=self.add_suggested_values_to_schema(
-                vol.Schema(GENERAL_CONFIGURATION_SCHEMA),
+                probatio.Schema(GENERAL_CONFIGURATION_SCHEMA),
                 _add_dynamic_values_to_entry_data(
                     self._initial_data(),
                 )

@@ -10,7 +10,7 @@ from homeassistant.exceptions import (
     OAuth2TokenRequestTransientError,
 )
 import pytest
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.smartcar.application_credentials import (
     SmartcarAuthImplementation,

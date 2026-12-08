@@ -6,8 +6,8 @@ cd "$(dirname "$0")/.."
 
 PYTHON="python3"
 
-if [ -x "$(command -v python3.13)" ]; then
-  PYTHON="python3.13"
+if [ -x "$(command -v python3.14)" ]; then
+  PYTHON="python3.14"
 fi
 
 if [ ! -n "$VIRTUAL_ENV" ]; then

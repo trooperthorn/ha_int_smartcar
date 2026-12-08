@@ -1,7 +1,9 @@
 # Smartcar Integration for Home Assistant
 
+<!-- ha-marketplace:exclude-start -->
 [![HACS](https://img.shields.io/badge/default-grey?logo=homeassistantcommunitystore&logoColor=white)][hacs-repo]
 [![HACS installs](https://img.shields.io/github/downloads/wbyoung/smartcar/latest/total?label=installs&color=blue)][hacs-repo]
+<!-- ha-marketplace:exclude-end -->
 [![Version](https://img.shields.io/github/v/release/wbyoung/smartcar)][releases]
 ![Downloads](https://img.shields.io/github/downloads/wbyoung/smartcar/total)
 ![Build](https://img.shields.io/github/actions/workflow/status/wbyoung/smartcar/pytest.yml)
@@ -27,24 +29,30 @@ _Example showing entities for a Volkswagen ID.4_
     - In the dashboard, go to "Applications" and ensure an application was automatically created for you.
     - Rename your application if you want to (e.g., "Home Assistant Connect").
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-### HACS
+This integration needs Home Assistant 2026.12.0 or later.
 
-Installation through [HACS][hacs] is the preferred installation method.
+### Marketplace
 
-[![Open the Smartcar integration in HACS][hacs-badge]][hacs-open]
+Install it from the Marketplace, which is built into Home Assistant since
+2026.11 and replaces HACS.
 
-1. Click the button above or go to HACS &rarr; Integrations &rarr; search for
-   "Smartcar" &rarr; select it.
-1. Press _DOWNLOAD_.
-1. Select the version (it will auto select the latest) &rarr; press _DOWNLOAD_.
-1. Restart Home Assistant then continue to [the setup section](#setup).
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=trooperthorn&repository=ha_int_smartcar&category=integration)
+
+1. Click the button above. It opens this repository in the Marketplace of your
+   own Home Assistant. If the Marketplace does not know the repository yet, it
+   offers to add it as a custom repository first, which needs a GitHub
+   connection.
+1. Install "Smartcar". It loads without a restart, because it is set up from
+   the UI.
+1. Continue to [the setup section](#setup).
 
 ### Manual Download
 
-1. Go to the [release page][releases] and download the `smartcar.zip` attached
-   to the latest release.
+1. Go to the [release page][fork-releases] and download the `smartcar.zip`
+   attached to the latest release.
 1. Unpack the zip file and move `custom_components/smartcar` to the following
    directory of your Home Assistant configuration: `/config/custom_components/`.
 1. Restart Home Assistant then continue to [the setup section](#setup).
@@ -52,6 +60,7 @@ Installation through [HACS][hacs] is the preferred installation method.
 Each release carries an SPDX SBOM, a `SHA256SUMS` file, and build provenance
 attestations. See [docs/releasing.md](docs/releasing.md) for how releases are
 produced and how to verify a download.
+<!-- ha-marketplace:exclude-end -->
 
 ## Setup
 
@@ -1015,11 +1024,9 @@ If entities are created but never get a value, or a command never lands, start w
 
 Please report any issues you find with this integration by opening an issue on the [GitHub Issues page](https://github.com/wbyoung/smartcar/issues).
 
-[hacs]: https://hacs.xyz/
 [hacs-repo]: https://github.com/hacs/integration
-[hacs-badge]: https://my.home-assistant.io/badges/hacs_repository.svg
-[hacs-open]: https://my.home-assistant.io/redirect/hacs_repository/?owner=wbyoung&repository=smartcar&category=integration
 [releases]: https://github.com/wbyoung/smartcar/releases
+[fork-releases]: https://github.com/trooperthorn/ha_int_smartcar/releases
 [config-flow-start]: https://my.home-assistant.io/redirect/config_flow_start/?domain=smartcar
 [smartcar-dashboard]: https://dashboard.smartcar.com/team/applications
 [ha-remote-access]: https://www.home-assistant.io/docs/configuration/remote/

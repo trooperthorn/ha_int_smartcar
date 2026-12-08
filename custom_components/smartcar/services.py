@@ -19,7 +19,7 @@ from homeassistant.helpers import (
     selector,
 )
 from homeassistant.helpers.entity_component import DATA_INSTANCES
-import voluptuous as vol
+import probatio
 
 from .const import DOMAIN, EntityDescriptionKey
 from .entity import SmartcarEntityDescription, async_send_command, inject_raw_value
@@ -35,26 +35,26 @@ ATTR_VIN: Final = "vin"
 ATTR_FORCE: Final = "force"
 
 
-_SERVICE_SCHEMA_DOORS_SECURITY: Final = vol.Schema(
+_SERVICE_SCHEMA_DOORS_SECURITY: Final = probatio.Schema(
     {
-        vol.Required(ATTR_CONFIG_ENTRY): selector.ConfigEntrySelector(
+        probatio.Required(ATTR_CONFIG_ENTRY): selector.ConfigEntrySelector(
             {
                 "integration": DOMAIN,
             },
         ),
-        vol.Optional(ATTR_VIN): cv.string,
+        probatio.Optional(ATTR_VIN): cv.string,
     },
 )
 SERVICE_SCHEMA_LOCK_DOORS: Final = _SERVICE_SCHEMA_DOORS_SECURITY
 SERVICE_SCHEMA_UNLOCK_DOORS: Final = _SERVICE_SCHEMA_DOORS_SECURITY
 
-SERVICE_SCHEMA_REFRESH: Final = vol.Schema(
+SERVICE_SCHEMA_REFRESH: Final = probatio.Schema(
     {
-        vol.Required(ATTR_CONFIG_ENTRY): selector.ConfigEntrySelector(
+        probatio.Required(ATTR_CONFIG_ENTRY): selector.ConfigEntrySelector(
             {"integration": DOMAIN},
         ),
-        vol.Optional(ATTR_VIN): cv.string,
-        vol.Optional(ATTR_FORCE, default=False): cv.boolean,
+        probatio.Optional(ATTR_VIN): cv.string,
+        probatio.Optional(ATTR_FORCE, default=False): cv.boolean,
     },
 )
 

@@ -1,5 +1,5 @@
 [project]
-requires-python = ">=3.13,<3.14"
+requires-python = ">=3.14.2"
 
 [tool.coverage.run]
 source = [
@@ -18,6 +18,8 @@ show_missing = true
 testpaths = "tests"
 norecursedirs = [".git", ".mypy_cache", ".ruff_cache"]
 addopts = [
+  # Let Home Assistant install its httpx alias before respx is imported.
+  "-p no:respx",
   "-p syrupy",
   "--strict",
   "--cov=custom_components",
@@ -28,6 +30,7 @@ addopts = [
 
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
 
 # The quality scale's strict-typing rule is satisfied by the flags Home
 # Assistant core turns on for an integration listed in its .strict-typing file.

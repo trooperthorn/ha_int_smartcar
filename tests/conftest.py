@@ -25,15 +25,15 @@ from homeassistant.helpers.config_entry_oauth2_flow import (
 )
 from homeassistant.setup import async_setup_component
 import pytest
-from pytest_homeassistant_custom_component.common import (
+from pytest_homeassistant.common import (
     MockConfigEntry,
     load_json_object_fixture,
 )
-from pytest_homeassistant_custom_component.test_util.aiohttp import (
+from pytest_homeassistant.test_util.aiohttp import (
     AiohttpClientMocker,
     mock_aiohttp_client,
 )
-from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
+from pytest_homeassistant.typing import ClientSessionGenerator
 from syrupy.assertion import SnapshotAssertion
 from .syrupy import SmartcarSnapshotExtension
 from . import MOCK_UTC_NOW
@@ -76,7 +76,7 @@ def pytest_configure(config) -> None:
             "run with `-p no:logging` to disable all sources of log capturing.",
         )
 
-    # `pytest_homeassistant_custom_component` calls `logging.basicConfig` which
+    # `pytest_homeassistant` calls `logging.basicConfig` which
     # creates the `stderr` stream handler. in most cases that will result in
     # logs being duplicated, reported in the "stderr" and "logging" capture
     # sections. force reconfiguration, removing handlers when not running with
@@ -86,14 +86,8 @@ def pytest_configure(config) -> None:
 
     logging.getLogger("custom_components.smartcar").setLevel(logging.DEBUG)
     logging.getLogger("homeassistant").setLevel(logging.INFO)
-    logging.getLogger("pytest_homeassistant_custom_component").setLevel(logging.INFO)
+    logging.getLogger("pytest_homeassistant").setLevel(logging.INFO)
     logging.getLogger("asyncio").setLevel(logging.ERROR)
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    """Enable custom integrations."""
-    return
 
 
 @pytest.fixture(autouse=True)
