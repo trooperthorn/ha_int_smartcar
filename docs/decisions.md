@@ -2,6 +2,35 @@
 
 Dated decisions, each with the alternative that was rejected and why.
 
+## 2026-12-07: VERIFY answers only a token-shaped challenge
+
+The VERIFY answer is `HMAC-SHA256(management token, challenge)`, and the
+`SC-Signature` that authenticates a delivery is `HMAC-SHA256(management token,
+raw body)`. The handler answered VERIFY without a signature and hashed whatever
+`data.challenge` held, so anyone holding the webhook URL could send the JSON of a
+forged delivery as the challenge, receive its valid signature, and then post that
+delivery to be accepted as if Smartcar had sent it. A malformed VERIFY (no
+challenge, or a non-string one) raised inside the handler instead, which Home
+Assistant turns into an empty 200.
+
+The handler now answers only a challenge that fully matches
+`[A-Za-z0-9_-]{1,128}` and answers anything else, including a missing or
+non-string challenge, with `400 invalid_challenge` and no digest. Smartcar's
+documentation describes the challenge only as a random string, and its example
+is a UUID, so the alphabet was not widened. That alphabet contains no `{`, and
+every body the handler acts on is a JSON object, so no answer can be a valid
+signature for one.
+
+Rejected alternative: require and verify `SC-Signature` on VERIFY. Smartcar's
+callback verification page, read on the same day, says VERIFY carries the same
+header and that an unverified challenge must never be hashed, and that would be
+the stronger fix. This handler has answered unsigned challenges since the fork
+began, the event reference page for VERIFY does not mention the header, and no
+live VERIFY has been captured to confirm it is present and computed over the raw
+body. Requiring it on that evidence risks a webhook that can never verify. Once a
+live VERIFY confirms the header, requiring it is the next step; the challenge
+pattern stays either way, as defense in depth.
+
 ## 2026-12-07: two upstream fixes ported by hand from wbyoung/smartcar
 
 The fork's coordinator, entity layout and webhook troubleshooting path have
