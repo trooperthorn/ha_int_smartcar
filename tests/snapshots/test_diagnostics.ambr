@@ -2,7 +2,7 @@
 # name: test_entry_diagnostics[unknown_make]
   dict({
     'data': dict({
-      'a1d50709-3502-4faa-ba43-a5c7565e6a09': dict({
+      'vehicle_1': dict({
         'charge-chargelimits': dict({
           'values': list([
             dict({
@@ -131,7 +131,7 @@
           ]),
         }),
         'vehicles': dict({
-          'a1d50709-3502-4faa-ba43-a5c7565e6a09': dict({
+          'vehicle_1': dict({
             'vin': '**REDACTED**',
           }),
         }),
@@ -151,14 +151,14 @@
       'subentries': list([
       ]),
       'title': 'Mock Title',
-      'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09',
+      'unique_id': '**REDACTED**',
       'version': 2,
     }),
     'last_webhook_meta': None,
     'metadata': dict({
     }),
     'signal_store': dict({
-      'a1d50709-3502-4faa-ba43-a5c7565e6a09': dict({
+      'vehicle_1': dict({
         'totalCount': None,
         'unmappedCodes': list([
         ]),
@@ -172,7 +172,7 @@
 # name: test_entry_diagnostics[vw_id_4]
   dict({
     'data': dict({
-      'a1d50709-3502-4faa-ba43-a5c7565e6a09': dict({
+      'vehicle_1': dict({
         'charge-chargelimits': dict({
           'values': list([
             dict({
@@ -317,7 +317,7 @@
           ]),
         }),
         'vehicles': dict({
-          'a1d50709-3502-4faa-ba43-a5c7565e6a09': dict({
+          'vehicle_1': dict({
             'make': 'VW',
             'model': 'ID.4',
             'vin': '**REDACTED**',
@@ -340,14 +340,14 @@
       'subentries': list([
       ]),
       'title': 'Mock Title',
-      'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09',
+      'unique_id': '**REDACTED**',
       'version': 2,
     }),
     'last_webhook_meta': None,
     'metadata': dict({
     }),
     'signal_store': dict({
-      'a1d50709-3502-4faa-ba43-a5c7565e6a09': dict({
+      'vehicle_1': dict({
         'totalCount': None,
         'unmappedCodes': list([
         ]),
@@ -361,7 +361,7 @@
 # name: test_entry_diagnostics_metadata[invalid_json]
   dict({
     'data': dict({
-      'a1d50709-3502-4faa-ba43-a5c7565e6a09': None,
+      'vehicle_1': None,
     }),
     'entry': dict({
       'data': dict({
@@ -408,7 +408,7 @@
           ]),
         }),
         'vehicles': dict({
-          'a1d50709-3502-4faa-ba43-a5c7565e6a09': dict({
+          'vehicle_1': dict({
             'make': 'VW',
             'model': 'ID.4',
             'vin': '**REDACTED**',
@@ -431,18 +431,21 @@
       'subentries': list([
       ]),
       'title': 'Mock Title',
-      'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09',
+      'unique_id': '**REDACTED**',
       'version': 2,
     }),
     'last_webhook_meta': None,
     'metadata': dict({
-      'last_webhook_request_raw': 'invalid_json',
+      'last_webhook_request_raw': dict({
+        'length': 12,
+        'note': 'The raw body is left out because it carries the VIN, the location and the account and vehicle ids as one string that cannot be redacted.',
+      }),
       'last_webhook_response': dict({
         'status': 204,
       }),
     }),
     'signal_store': dict({
-      'a1d50709-3502-4faa-ba43-a5c7565e6a09': dict({
+      'vehicle_1': dict({
         'totalCount': None,
         'unmappedCodes': list([
         ]),
@@ -456,7 +459,7 @@
 # name: test_entry_diagnostics_metadata[location_redaction]
   dict({
     'data': dict({
-      'db745230-7f7c-4791-bcaa-185facf371be': None,
+      'vehicle_1': None,
     }),
     'entry': dict({
       'data': dict({
@@ -503,7 +506,7 @@
           ]),
         }),
         'vehicles': dict({
-          'db745230-7f7c-4791-bcaa-185facf371be': dict({
+          'vehicle_1': dict({
             'make': 'JAGUAR',
             'model': 'I-PACE',
             'vin': '**REDACTED**',
@@ -526,7 +529,7 @@
       'subentries': list([
       ]),
       'title': 'Mock Title',
-      'unique_id': 'db745230-7f7c-4791-bcaa-185facf371be',
+      'unique_id': '**REDACTED**',
       'version': 2,
     }),
     'last_webhook_meta': dict({
@@ -938,7 +941,7 @@
             }),
             dict({
               'body': dict({
-                'heading': 94,
+                'heading': '**REDACTED**',
                 'latitude': '**REDACTED**',
                 'longitude': '**REDACTED**',
               }),
@@ -955,7 +958,7 @@
             }),
             dict({
               'body': dict({
-                'value': 'SADHA2A10M1610715',
+                'value': '**REDACTED**',
               }),
               'code': 'vehicleidentification-vin',
               'group': 'VehicleIdentification',
@@ -1030,10 +1033,10 @@
             }),
           ]),
           'user': dict({
-            'id': '9c9cde56-7d04-468b-a80a-a398bec0ce1e',
+            'id': '**REDACTED**',
           }),
           'vehicle': dict({
-            'id': 'db745230-7f7c-4791-bcaa-185facf371be',
+            'id': '**REDACTED**',
             'make': 'JAGUAR',
             'model': 'I-PACE',
             'year': 2021,
@@ -1047,7 +1050,7 @@
           'mode': 'LIVE',
           'signalCount': 30,
           'version': '4.0',
-          'webhookId': '155db8be-4df1-4910-b651-dea9bea108f2',
+          'webhookId': '**REDACTED**',
           'webhookName': 'Home Assistant',
         }),
         'triggers': list([
@@ -1074,7 +1077,7 @@
       }),
     }),
     'signal_store': dict({
-      'db745230-7f7c-4791-bcaa-185facf371be': dict({
+      'vehicle_1': dict({
         'totalCount': None,
         'unmappedCodes': list([
         ]),
@@ -1088,7 +1091,7 @@
 # name: test_entry_diagnostics_metadata[signature_validation_failure]
   dict({
     'data': dict({
-      'db745230-7f7c-4791-bcaa-185facf371be': None,
+      'vehicle_1': None,
     }),
     'entry': dict({
       'data': dict({
@@ -1135,7 +1138,7 @@
           ]),
         }),
         'vehicles': dict({
-          'db745230-7f7c-4791-bcaa-185facf371be': dict({
+          'vehicle_1': dict({
             'make': 'JAGUAR',
             'model': 'I-PACE',
             'vin': '**REDACTED**',
@@ -1158,7 +1161,7 @@
       'subentries': list([
       ]),
       'title': 'Mock Title',
-      'unique_id': 'db745230-7f7c-4791-bcaa-185facf371be',
+      'unique_id': '**REDACTED**',
       'version': 2,
     }),
     'last_webhook_meta': dict({
@@ -1570,7 +1573,7 @@
             }),
             dict({
               'body': dict({
-                'heading': 94,
+                'heading': '**REDACTED**',
                 'latitude': '**REDACTED**',
                 'longitude': '**REDACTED**',
               }),
@@ -1587,7 +1590,7 @@
             }),
             dict({
               'body': dict({
-                'value': 'SADHA2A10M1610715',
+                'value': '**REDACTED**',
               }),
               'code': 'vehicleidentification-vin',
               'group': 'VehicleIdentification',
@@ -1662,10 +1665,10 @@
             }),
           ]),
           'user': dict({
-            'id': '9c9cde56-7d04-468b-a80a-a398bec0ce1e',
+            'id': '**REDACTED**',
           }),
           'vehicle': dict({
-            'id': 'db745230-7f7c-4791-bcaa-185facf371be',
+            'id': '**REDACTED**',
             'make': 'JAGUAR',
             'model': 'I-PACE',
             'year': 2021,
@@ -1679,7 +1682,7 @@
           'mode': 'LIVE',
           'signalCount': 30,
           'version': '4.0',
-          'webhookId': '155db8be-4df1-4910-b651-dea9bea108f2',
+          'webhookId': '**REDACTED**',
           'webhookName': 'Home Assistant',
         }),
         'triggers': list([
@@ -1701,13 +1704,16 @@
           }),
         ]),
       }),
-      'last_webhook_request_raw': '{"eventId": "211beee5-2bf6-414b-9f1d-dbcde71a46de", "eventType": "VEHICLE_STATE", "data": {"user": {"id": "9c9cde56-7d04-468b-a80a-a398bec0ce1e"}, "vehicle": {"id": "db745230-7f7c-4791-bcaa-185facf371be", "make": "JAGUAR", "model": "I-PACE", "year": 2021}, "signals": [{"name": "IsOnline", "group": "ConnectivityStatus", "code": "connectivitystatus-isonline", "status": {"value": "ERROR", "error": {"type": "COMPATIBILITY", "code": "VEHICLE_NOT_CAPABLE"}}}, {"name": "IsAsleep", "group": "ConnectivityStatus", "code": "connectivitystatus-isasleep", "status": {"value": "ERROR", "error": {"type": "COMPATIBILITY", "code": "VEHICLE_NOT_CAPABLE"}}}, {"name": "Voltage", "group": "Charge", "code": "charge-voltage", "status": {"value": "ERROR", "error": {"type": "COMPATIBILITY", "code": "VEHICLE_NOT_CAPABLE"}}}, {"name": "Wattage", "group": "Charge", "code": "charge-wattage", "status": {"value": "ERROR", "error": {"type": "COMPATIBILITY", "code": "VEHICLE_NOT_CAPABLE"}}}, {"code": "charge-ischargingcableconnected", "name": "IsChargingCableConnected", "group": "Charge", "body": {"value": true}, "meta": {"oemUpdatedAt": 1765157655000, "retrievedAt": 1765157664453}, "status": {"value": "SUCCESS"}}, {"code": "charge-detailedchargingstatus", "name": "DetailedChargingStatus", "group": "Charge", "body": {"value": "CHARGING"}, "meta": {"oemUpdatedAt": 1765157655000, "retrievedAt": 1765157664453}, "status": {"value": "SUCCESS"}}, {"code": "charge-ischarging", "name": "IsCharging", "group": "Charge", "body": {"value": true}, "meta": {"oemUpdatedAt": 1765157655000, "retrievedAt": 1765157664453}, "status": {"value": "SUCCESS"}}, {"code": "charge-chargelimits", "name": "ChargeLimits", "group": "Charge", "body": {"values": [], "activeLimit": 100, "unit": "percent"}, "meta": {"oemUpdatedAt": 1765157655000, "retrievedAt": 1765157664453}, "status": {"value": "SUCCESS"}}, {"name": "Status", "group": "LowVoltageBattery", "code": "lowvoltagebattery-status", "status": {"value": "ERROR", "error": {"type": "COMPATIBILITY", "code": "VEHICLE_NOT_CAPABLE"}}}, {"code": "lowvoltagebattery-stateofcharge", "name": "StateOfCharge", "group": "LowVoltageBattery", "body": {"value": 100, "unit": "percent"}, "meta": {"oemUpdatedAt": 1765157655000, "retrievedAt": 1765157664453}, "status": {"value": "SUCCESS"}}, {"name": "InternalTemperature", "group": "Climate", "code": "climate-internaltemperature", "status": {"value": "ERROR", "error": {"type": "COMPATIBILITY", "code": "VEHICLE_NOT_CAPABLE"}}}, {"name": "ExternalTemperature", "group": "Climate", "code": "climate-externaltemperature", "status": {"value": "ERROR", "error": {"type": "COMPATIBILITY", "code": "VEHICLE_NOT_CAPABLE"}}}, {"name": "Records", "group": "Service", "code": "service-records", "status": {"value": "ERROR", "error": {"type": "COMPATIBILITY", "code": "VEHICLE_NOT_CAPABLE"}}}, {"code": "odometer-traveleddistance", "name": "TraveledDistance", "group": "Odometer", "body": {"value": 167336, "unit": "km"}, "meta": {"oemUpdatedAt": 1765157655000, "retrievedAt": 1765157664453}, "status": {"value": "SUCCESS"}}, {"code": "tractionbattery-stateofcharge", "name": "StateOfCharge", "group": "TractionBattery", "body": {"value": 54, "unit": "percent"}, "meta": {"oemUpdatedAt": 1765157655000, "retrievedAt": 1765157664453}, "status": {"value": "SUCCESS"}}, {"code": "tractionbattery-range", "name": "Range", "group": "TractionBattery", "body": {"value": 168, "additionalValues": [], "unit": "km"}, "meta": {"oemUpdatedAt": 1765157655000, "retrievedAt": 1765157664453}, "status": {"value": "SUCCESS"}}, {"code": "tractionbattery-nominalcapacity", "name": "NominalCapacity", "group": "TractionBattery", "body": {"capacity": 90, "source": "USER_SELECTED", "availableCapacities": [{"capacity": 90, "description": "BEV:EV320 AWD"}, {"capacity": 90, "description": "BEV:EV400 AWD"}], "unit": "kWh"}, "meta": {"oemUpdatedAt": 1765157652202, "retrievedAt": 1765157652202}, "status": {"value": "SUCCESS"}}, {"code": "closure-islocked", "name": "IsLocked", "group": "Closure", "body": {"value": true}, "meta": {"oemUpdatedAt": 1765157655000, "retrievedAt": 1765157664453}, "status": {"value": "SUCCESS"}}, {"code": "closure-doors", "name": "Doors", "group": "Closure", "body": {"values": [{"row": 0, "column": 0, "isOpen": false, "isLocked": true}, {"row": 0, "column": 1, "isOpen": false, "isLocked": true}, {"row": 1, "column": 0, "isOpen": false, "isLocked": true}, {"row": 1, "column": 1, "isOpen": false, "isLocked": true}], "rowCount": 2, "columnCount": 2}, "meta": {"oemUpdatedAt": 1765157655000, "retrievedAt": 1765157664453}, "status": {"value": "SUCCESS"}}, {"code": "closure-windows", "name": "Windows", "group": "Closure", "body": {"values": [{"row": 0, "column": 0, "isOpen": false}, {"row": 0, "column": 1, "isOpen": false}, {"row": 1, "column": 0, "isOpen": false}, {"row": 1, "column": 1, "isOpen": false}], "rowCount": 2, "columnCount": 2}, "meta": {"oemUpdatedAt": 1765157655000, "retrievedAt": 1765157664453}, "status": {"value": "SUCCESS"}}, {"code": "closure-enginecover", "name": "EngineCover", "group": "Closure", "body": {"isOpen": false}, "meta": {"oemUpdatedAt": 1765157655000, "retrievedAt": 1765157664453}, "status": {"value": "SUCCESS"}}, {"code": "closure-reartrunk", "name": "RearTrunk", "group": "Closure", "body": {"isOpen": false, "isLocked": true}, "meta": {"oemUpdatedAt": 1765157655000, "retrievedAt": 1765157664453}, "status": {"value": "SUCCESS"}}, {"code": "closure-fronttrunk", "name": "FrontTrunk", "group": "Closure", "body": {"isOpen": false, "isLocked": false}, "meta": {"oemUpdatedAt": 1765157655000, "retrievedAt": 1765157664453}, "status": {"value": "SUCCESS"}}, {"code": "location-preciselocation", "name": "PreciseLocation", "group": "Location", "body": {"latitude": 52.238523055555554, "longitude": 0.15465555555555555, "heading": 94}, "meta": {"oemUpdatedAt": 1765126544000, "retrievedAt": 1765157654325}, "status": {"value": "SUCCESS"}}, {"code": "vehicleidentification-vin", "name": "VIN", "group": "VehicleIdentification", "body": {"value": "SADHA2A10M1610715"}, "meta": {"oemUpdatedAt": 0, "retrievedAt": 0}, "status": {"value": "SUCCESS"}}, {"name": "DTCCount", "group": "Diagnostics", "code": "diagnostics-dtccount", "status": {"value": "ERROR", "error": {"type": "PERMISSION", "code": null}}}, {"name": "DTCList", "group": "Diagnostics", "code": "diagnostics-dtclist", "status": {"value": "ERROR", "error": {"type": "PERMISSION", "code": null}}}, {"name": "EVHVBattery", "group": "Diagnostics", "code": "diagnostics-evhvbattery", "status": {"value": "ERROR", "error": {"type": "PERMISSION", "code": null}}}, {"name": "CabinTargetTemperature", "group": "HVAC", "code": "hvac-cabintargettemperature", "status": {"value": "ERROR", "error": {"type": "PERMISSION", "code": null}}}, {"name": "IsCabinHVACActive", "group": "HVAC", "code": "hvac-iscabinhvacactive", "status": {"value": "ERROR", "error": {"type": "PERMISSION", "code": null}}}]}, "triggers": [{"type": "SIGNAL_UPDATED", "signal": {"name": "StateOfCharge", "code": "tractionbattery-stateofcharge", "group": "TractionBattery"}}, {"type": "SIGNAL_UPDATED", "signal": {"name": "Range", "code": "tractionbattery-range", "group": "TractionBattery"}}], "meta": {"deliveryId": "34235a56-f102-4425-b95c-440b0ab399af", "deliveredAt": 1765157664581, "version": "4.0", "webhookId": "155db8be-4df1-4910-b651-dea9bea108f2", "webhookName": "Home Assistant", "mode": "LIVE", "signalCount": 30}}',
+      'last_webhook_request_raw': dict({
+        'length': 7446,
+        'note': 'The raw body is left out because it carries the VIN, the location and the account and vehicle ids as one string that cannot be redacted.',
+      }),
       'last_webhook_response': dict({
         'status': 401,
       }),
     }),
     'signal_store': dict({
-      'db745230-7f7c-4791-bcaa-185facf371be': dict({
+      'vehicle_1': dict({
         'totalCount': None,
         'unmappedCodes': list([
         ]),

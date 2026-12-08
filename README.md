@@ -215,6 +215,8 @@ What that URL looks like:
 
 If the screen says webhooks are not enabled rather than showing a URL, finish the rest of setup and come back to this Configure screen; the URL appears once the webhook is registered.
 
+**Keep this URL private.** Its last path segment is a bearer secret: anyone who has the URL can send requests to your instance. Deliveries without a valid signature are rejected, but paste the URL only into the Smartcar dashboard, never into an issue, a forum post or a screenshot. [SECURITY.md](SECURITY.md#the-webhook-url-is-a-bearer-secret) describes what the integration guarantees and how to rotate the URL if it leaks.
+
 #### Step 2: Create or edit the webhook in the Smartcar dashboard
 
 From the [Smartcar dashboard][smartcar-dashboard], open **Integrations**. If a webhook already exists, click its name and edit it. Otherwise click **Create integration** and choose **Webhook**.
@@ -249,7 +251,7 @@ Save the webhook.
 1. In the ellipsis menu at the top right, choose **Verify**.
 1. Press **Verify this webhook**.
 
-Smartcar posts a one-time challenge to the callback URI, the integration answers it with an HMAC of the Application Management Token, and the status flips from **Unverified** to **Verified**. If it does not, nothing further in this document will work; go to [the three wrong callback values](#the-three-wrong-callback-values) below.
+Smartcar posts a one-time challenge to the callback URI, the integration answers it with an HMAC of the Application Management Token, and the status flips from **Unverified** to **Verified**. The integration answers only a challenge shaped like Smartcar's (up to 128 letters, digits, `_` and `-`), so that the URL cannot be used to obtain a signature for anything else. If it does not, nothing further in this document will work; go to [the three wrong callback values](#the-three-wrong-callback-values) below.
 
 #### Step 4: Test webhook
 

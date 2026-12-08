@@ -2,6 +2,61 @@
 
 Dated decisions, each with the alternative that was rejected and why.
 
+## 2026-12-07: diagnostics carry no VIN, location or account identifiers
+
+A diagnostics dump is pasted into public issues, and it leaked in four places.
+`last_webhook_request_raw` kept the body of a rejected or unparsable request as
+one string, which `async_redact_data` cannot look inside. The parsed copy,
+`last_webhook_request`, kept the VIN, because the VIN signal carries it under
+the generic key `value`, along with the user id, the vehicle id and Smartcar's
+`webhookId`. The `data` and `signal_store` sections, the entry's `vehicles` and
+the entry's `unique_id` were keyed by, or made of, vehicle ids. The entry's
+`user_id` was not in `TO_REDACT` either.
+
+Now the raw body is replaced by its length and a note. Signals in the
+`Location` and `VehicleIdentification` groups are matched by code or group, in
+the parsed copy and in the coordinator data, and every value in their body is
+redacted while the keys stay. The `user` object is redacted whole and the
+`vehicle` object loses its id but keeps make, model and year. Vehicle ids are
+replaced by `vehicle_1`, `vehicle_2` and so on, in the entry's order, so the
+sections still line up. A final pass redacts any string that still contains one
+of the entry's own vehicle ids, VINs, user id, webhook id or cloudhook id.
+
+Rejected alternative: keep the raw body of a 401 so a signature mismatch can be
+reproduced byte for byte. That needs the exact bytes Smartcar signed, which no
+redacted form preserves, and a stale Application Management Token, the usual
+cause, is diagnosed from the 401 itself. The debug log still records the raw
+body for an operator who needs it and decides to share it.
+
+## 2026-12-07: VERIFY answers only a token-shaped challenge
+
+The VERIFY answer is `HMAC-SHA256(management token, challenge)`, and the
+`SC-Signature` that authenticates a delivery is `HMAC-SHA256(management token,
+raw body)`. The handler answered VERIFY without a signature and hashed whatever
+`data.challenge` held, so anyone holding the webhook URL could send the JSON of a
+forged delivery as the challenge, receive its valid signature, and then post that
+delivery to be accepted as if Smartcar had sent it. A malformed VERIFY (no
+challenge, or a non-string one) raised inside the handler instead, which Home
+Assistant turns into an empty 200.
+
+The handler now answers only a challenge that fully matches
+`[A-Za-z0-9_-]{1,128}` and answers anything else, including a missing or
+non-string challenge, with `400 invalid_challenge` and no digest. Smartcar's
+documentation describes the challenge only as a random string, and its example
+is a UUID, so the alphabet was not widened. That alphabet contains no `{`, and
+every body the handler acts on is a JSON object, so no answer can be a valid
+signature for one.
+
+Rejected alternative: require and verify `SC-Signature` on VERIFY. Smartcar's
+callback verification page, read on the same day, says VERIFY carries the same
+header and that an unverified challenge must never be hashed, and that would be
+the stronger fix. This handler has answered unsigned challenges since the fork
+began, the event reference page for VERIFY does not mention the header, and no
+live VERIFY has been captured to confirm it is present and computed over the raw
+body. Requiring it on that evidence risks a webhook that can never verify. Once a
+live VERIFY confirms the header, requiring it is the next step; the challenge
+pattern stays either way, as defense in depth.
+
 ## 2026-12-07: two upstream fixes ported by hand from wbyoung/smartcar
 
 The fork's coordinator, entity layout and webhook troubleshooting path have
@@ -89,20 +144,3 @@ clients look for exactly that asset name on each release. The deterministic
 archive built by `scripts/build_release_artifacts.py` therefore keeps the
 name and keeps the contents of `custom_components/smartcar` as its root, which
 is what the previous `zip -r` step produced.
-
-## 2026-12-07: the update-listener-plus-reload findings in config_flow.py are false positives
-
-The stale-API scanner's `update-listener-plus-reload` rule reports the two
-`async_update_reload_and_abort` calls in `config_flow.py`, at the end of the
-reauth and reconfigure steps. Core 2026.12.0 reports that call only when the
-config entry has an update listener (`async_update_reload_and_abort` in
-`homeassistant/config_entries.py`), and this integration registers none:
-nothing in `custom_components/smartcar` calls `add_update_listener`. The
-options flow schedules its own reload when it changes the entry. Nothing is
-reported at runtime, so both calls stay.
-
-Rejected alternative:
-
-- Register an update listener that reloads the entry, and drop the explicit
-  reloads. The OAuth session writes every refreshed token to the entry data,
-  so the listener would also reload the integration on each token refresh.

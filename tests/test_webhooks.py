@@ -2,15 +2,22 @@
 
 import json
 import logging
+from unittest.mock import patch
 
 from homeassistant.const import CONF_WEBHOOK_ID
 from homeassistant.core import HomeAssistant
+from homeassistant.data_entry_flow import FlowResultType
 import pytest
 from pytest_homeassistant.common import MockConfigEntry, load_json_object_fixture
 from pytest_homeassistant.typing import ClientSessionGenerator
 
 from custom_components.smartcar import webhooks as webhooks_module
-from custom_components.smartcar.const import CONF_APPLICATION_MANAGEMENT_TOKEN, DOMAIN
+from custom_components.smartcar.const import (
+    CONF_APPLICATION_MANAGEMENT_TOKEN,
+    CONF_POLL_PROFILE,
+    DOMAIN,
+)
+from custom_components.smartcar.polling import PollProfile
 from custom_components.smartcar.util import hmac_sha256_hexdigest
 
 from . import setup_added_integration
@@ -252,6 +259,191 @@ async def test_dashboard_sample_vehicle_error_is_accepted(
     assert response.status == 204
 
 
+_VERIFY_TOKEN = "synthetic-management-token-for-verify"  # noqa: S105
+
+
+async def _setup_verify_entry(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry, webhook_id: str
+) -> None:
+    mock_config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        mock_config_entry,
+        data={
+            **mock_config_entry.data,
+            CONF_WEBHOOK_ID: webhook_id,
+            CONF_APPLICATION_MANAGEMENT_TOKEN: _VERIFY_TOKEN,
+        },
+    )
+    await setup_added_integration(hass, mock_config_entry)
+
+
+def _forged_live_delivery(vehicle_id: str) -> str:
+    """A delivery body an attacker would like Home Assistant to accept.
+
+    It is the dashboard sample, switched to LIVE and pointed at the configured
+    vehicle, which is exactly the body that does update entities when Smartcar
+    signs it (see `test_dashboard_sample_live_delivery_updates_entities`).
+    """
+    payload = dict(
+        load_json_object_fixture("webhooks/dashboard_sample_state.json", DOMAIN)
+    )
+    payload["data"]["vehicle"]["id"] = vehicle_id
+    payload["meta"] = {**payload["meta"], "mode": "LIVE"}
+    return json.dumps(payload)
+
+
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+@pytest.mark.parametrize(
+    "challenge",
+    [
+        # the example challenge in Smartcar's VERIFY event reference.
+        "3a5c8f72-e6d9-4b1a-9f2e-8c7d6a5b4e3f",
+        "challenge_Ab9-z",
+        "x" * 128,
+    ],
+    ids=["documented_uuid", "token", "longest"],
+)
+async def test_verify_answers_a_well_formed_challenge(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    mock_config_entry: MockConfigEntry,
+    challenge: str,
+) -> None:
+    """A challenge shaped like the ones Smartcar sends is still answered."""
+    await _setup_verify_entry(hass, mock_config_entry, "smartcar_verify_ok")
+
+    client = await hass_client()
+    response = await client.post(
+        "/api/webhook/smartcar_verify_ok",
+        data=json.dumps({"eventType": "VERIFY", "data": {"challenge": challenge}}),
+        headers={"Content-Type": "application/json"},
+    )
+
+    assert response.status == 200
+    assert await response.json() == {
+        "challenge": hmac_sha256_hexdigest(_VERIFY_TOKEN, challenge)
+    }
+
+
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+async def test_verify_refuses_to_sign_a_json_shaped_challenge(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    mock_config_entry: MockConfigEntry,
+    vehicle_attributes: dict,
+) -> None:
+    """VERIFY must not hand out a signature for a body of the caller's choosing.
+
+    The challenge answer and SC-Signature are the same HMAC under the same
+    key, so answering this challenge would sign the forged delivery.
+    """
+    await _setup_verify_entry(hass, mock_config_entry, "smartcar_verify_forged")
+    forged = _forged_live_delivery(vehicle_attributes["id"])
+
+    client = await hass_client()
+    response = await client.post(
+        "/api/webhook/smartcar_verify_forged",
+        data=json.dumps({"eventType": "VERIFY", "data": {"challenge": forged}}),
+        headers={"Content-Type": "application/json"},
+    )
+
+    assert response.status == 400
+    assert hmac_sha256_hexdigest(_VERIFY_TOKEN, forged) not in await response.text()
+    assert await response.json() == {
+        "error": {
+            "code": "invalid_challenge",
+            "message": "missing or malformed challenge",
+        }
+    }
+
+
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+async def test_signature_obtained_from_verify_cannot_sign_a_delivery(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    mock_config_entry: MockConfigEntry,
+    vehicle_attributes: dict,
+) -> None:
+    """The full attack: ask VERIFY to sign a body, then deliver that body."""
+    await _setup_verify_entry(hass, mock_config_entry, "smartcar_verify_oracle")
+    forged = _forged_live_delivery(vehicle_attributes["id"])
+    battery_before = hass.states.get("sensor.vw_id_4_battery")
+
+    client = await hass_client()
+    oracle = await client.post(
+        "/api/webhook/smartcar_verify_oracle",
+        data=json.dumps({"eventType": "VERIFY", "data": {"challenge": forged}}),
+        headers={"Content-Type": "application/json"},
+    )
+    obtained = (await oracle.json()).get("challenge") or "no-signature-obtained"
+
+    delivery = await client.post(
+        "/api/webhook/smartcar_verify_oracle",
+        data=forged,
+        headers={"Content-Type": "application/json", "SC-Signature": obtained},
+    )
+    await hass.async_block_till_done()
+
+    assert delivery.status == 401
+    assert hass.states.get("sensor.vw_id_4_battery") == battery_before
+
+
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"eventType": "VERIFY"},
+        {"eventType": "VERIFY", "data": {}},
+        {"eventType": "VERIFY", "data": "any-abcd"},
+        {"eventType": "VERIFY", "data": {"challenge": None}},
+        {"eventType": "VERIFY", "data": {"challenge": 1234}},
+        {"eventType": "VERIFY", "data": {"challenge": ["any-abcd"]}},
+        {"eventType": "VERIFY", "data": {"challenge": {"any": "abcd"}}},
+        {"eventType": "VERIFY", "data": {"challenge": ""}},
+        {"eventType": "VERIFY", "data": {"challenge": "x" * 129}},
+        {"eventType": "VERIFY", "data": {"challenge": "any-abcd\n"}},
+        {"eventType": "VERIFY", "data": {"challenge": "any abcd"}},
+        {"eventType": "VERIFY", "data": {"challenge": '"any-abcd"'}},
+    ],
+    ids=[
+        "no_data",
+        "no_challenge",
+        "data_not_an_object",
+        "null",
+        "number",
+        "list",
+        "object",
+        "empty",
+        "too_long",
+        "trailing_newline",
+        "space",
+        "json_string",
+    ],
+)
+async def test_verify_rejects_a_missing_or_malformed_challenge(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    mock_config_entry: MockConfigEntry,
+    caplog: pytest.LogCaptureFixture,
+    payload: dict,
+) -> None:
+    """A malformed VERIFY is a client error, answered without any digest."""
+    await _setup_verify_entry(hass, mock_config_entry, "smartcar_verify_bad")
+
+    client = await hass_client()
+    response = await client.post(
+        "/api/webhook/smartcar_verify_bad",
+        data=json.dumps(payload),
+        headers={"Content-Type": "application/json"},
+    )
+
+    assert response.status == 400
+    body = await response.json()
+    assert "challenge" not in body
+    assert body["error"]["code"] == "invalid_challenge"
+    assert "malformed VERIFY challenge" in caplog.text
+
+
 def test_log_webhook_summary_skips_non_dict_errors() -> None:
     """A malformed `errors` entry must not crash the summary logger."""
     webhooks_module._log_webhook_summary(
@@ -272,3 +464,69 @@ def test_log_webhook_summary_skips_non_dict_errors() -> None:
             "meta": {},
         }
     )
+
+
+@pytest.mark.usefixtures("current_request_with_host", "vehicle")
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+async def test_rotation_through_configure_revokes_the_old_url(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """The rotation procedure in SECURITY.md must stop the old URL working.
+
+    Turning Use webhooks off drops the webhook id from entry.data before the
+    reload, so unload cannot find the old id there. If the id registered at
+    setup is not the one unloaded, the old URL keeps answering VERIFY and
+    accepting signed deliveries after the user believes it was rotated.
+    """
+    await _setup_verify_entry(hass, mock_config_entry, "smartcar_old_hook")
+
+    async def configure(user_input: dict) -> None:
+        result = await hass.config_entries.options.async_init(
+            mock_config_entry.entry_id
+        )
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"],
+            user_input={CONF_POLL_PROFILE: PollProfile.TWICE_DAILY.value},
+        )
+        assert result["step_id"] == "webhooks"
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"], user_input=user_input
+        )
+        assert result["type"] is FlowResultType.CREATE_ENTRY
+        await hass.async_block_till_done()
+
+    with patch(
+        "homeassistant.components.webhook.async_generate_id",
+        return_value="smartcar_new_hook",
+    ):
+        await configure({"use_webhooks": False})
+        await configure(
+            {"use_webhooks": True, CONF_APPLICATION_MANAGEMENT_TOKEN: _VERIFY_TOKEN}
+        )
+
+    assert mock_config_entry.data[CONF_WEBHOOK_ID] == "smartcar_new_hook"
+
+    client = await hass_client()
+    challenge = "3a5c8f72-e6d9-4b1a-9f2e-8c7d6a5b4e3f"
+    verify = json.dumps({"eventType": "VERIFY", "data": {"challenge": challenge}})
+    answer = hmac_sha256_hexdigest(_VERIFY_TOKEN, challenge)
+
+    # Home Assistant answers an unregistered webhook id with an empty 200 and
+    # hands the request to nobody.
+    old = await client.post(
+        "/api/webhook/smartcar_old_hook",
+        data=verify,
+        headers={"Content-Type": "application/json"},
+    )
+    assert old.status == 200
+    assert answer not in await old.text()
+
+    new = await client.post(
+        "/api/webhook/smartcar_new_hook",
+        data=verify,
+        headers={"Content-Type": "application/json"},
+    )
+    assert new.status == 200
+    assert await new.json() == {"challenge": answer}

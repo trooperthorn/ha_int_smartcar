@@ -225,9 +225,22 @@ signals and no triggers never fires at all.
 
 Answer `200` with `{"challenge": "<hex HMAC-SHA256(management token, challenge)>"}`.
 
-**VERIFY events are not signed**, which is why `webhooks.py` branches on
-`eventType` before it checks the signature `C-code`. Older v2.0-shaped payloads put
-the challenge at `payload.challenge` rather than `data.challenge` `D-docs`.
+`webhooks.py` answers VERIFY without checking `SC-Signature`, which is why it
+branches on `eventType` before the signature check `C-code`. Smartcar's callback
+verification page, read on 2026-12-07, now says VERIFY carries the same
+`SC-Signature` header as every other event and that an unverified challenge must
+never be hashed `D-docs`; whether live VERIFY requests are signed has not been
+confirmed here, so the signature is not required yet (see
+[decisions.md](decisions.md)).
+
+Because the VERIFY answer and `SC-Signature` are the same HMAC under the same key,
+the handler answers only a challenge of 1 to 128 letters, digits, `_` and `-`, and
+answers anything else with `400 invalid_challenge` and no digest `C-code`. Smartcar
+describes the challenge only as a random string; its example is a UUID `D-docs`.
+No string in that alphabet is a JSON object, so no answer can sign a delivery.
+
+Older v2.0-shaped payloads put the challenge at `payload.challenge` rather than
+`data.challenge` `D-docs`; the handler reads only `data.challenge`.
 
 ### SC-Signature
 

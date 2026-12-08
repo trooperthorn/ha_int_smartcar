@@ -4,6 +4,7 @@ import hmac
 from http import HTTPStatus
 import json
 import logging
+import re
 from typing import Any, cast
 from urllib.parse import urlsplit, urlunsplit
 
@@ -20,6 +21,15 @@ from .coordinator import SmartcarVehicleCoordinator, _is_integrated
 from .types import SmartcarData
 
 _LOGGER = logging.getLogger(__name__)
+
+# The VERIFY answer and SC-Signature are the same HMAC-SHA256 under the same
+# Application Management Token, so answering an arbitrary challenge would sign
+# an arbitrary delivery body for whoever holds the webhook URL. Smartcar
+# documents the challenge only as a random string, and its example is a UUID.
+# This alphabet covers that and excludes every JSON delimiter, and every body
+# the handler acts on is a JSON object, which needs `{`. A digest handed out
+# here can therefore never be a valid signature for a delivery.
+_VERIFY_CHALLENGE = re.compile(r"[A-Za-z0-9_-]{1,128}")
 
 
 async def webhook_url_from_id(hass: HomeAssistant, webhook_id: str) -> tuple[str, bool]:
@@ -113,19 +123,15 @@ async def handle_webhook(
     delivery_id = meta.get("deliveryId")
 
     if message.get("eventType") == "VERIFY":
-        # never log the management token or the computed challenge response;
-        # that a challenge was answered is all a troubleshooting session
-        # needs to know.
-        _LOGGER.debug("Answered Smartcar VERIFY challenge (deliveryId=%s)", delivery_id)
-        return web.json_response(
-            {"challenge": util.hmac_sha256_hexdigest(app_token, data["challenge"])}
-        )
+        return _answer_verify(app_token, data, delivery_id)
 
     _LOGGER.debug("Validating signature")
 
-    # the verify message is not signed, so that's done before this check. all
-    # other messages must be signed & validated before we process the data from
-    # them.
+    # VERIFY is answered before this check because this handler has always
+    # accepted it unsigned; the challenge pattern above is what keeps that
+    # answer from signing anything else (docs/decisions.md, 2026-12-07). all
+    # other messages must be signed & validated before we process the data
+    # from them.
     if signature is None or not hmac.compare_digest(
         util.hmac_sha256_hexdigest(app_token, body), signature
     ):
@@ -216,6 +222,39 @@ async def handle_webhook(
     _handle_webhook_signals(coordinator, signals)
 
     return web.Response(status=HTTPStatus.NO_CONTENT)
+
+
+def _answer_verify(app_token: str, data: object, delivery_id: object) -> web.Response:
+    """Answer a VERIFY event, but only for a token-shaped challenge.
+
+    Returns:
+        The HMAC answer, or a 400 for a missing or malformed challenge.
+    """
+    challenge = data.get("challenge") if isinstance(data, dict) else None
+
+    if not isinstance(challenge, str) or not _VERIFY_CHALLENGE.fullmatch(challenge):
+        # a 400 rather than an exception, which Home Assistant would turn
+        # into an empty 200, and no digest of any kind. the challenge is not
+        # logged either: it is whatever the caller chose to send.
+        _LOGGER.warning(
+            "Rejected a malformed VERIFY challenge (deliveryId=%s)", delivery_id
+        )
+        return web.json_response(
+            {
+                "error": {
+                    "code": "invalid_challenge",
+                    "message": "missing or malformed challenge",
+                }
+            },
+            status=HTTPStatus.BAD_REQUEST,
+        )
+
+    # never log the management token or the computed challenge response; that
+    # a challenge was answered is all a troubleshooting session needs to know.
+    _LOGGER.debug("Answered Smartcar VERIFY challenge (deliveryId=%s)", delivery_id)
+    return web.json_response(
+        {"challenge": util.hmac_sha256_hexdigest(app_token, challenge)}
+    )
 
 
 def _fire_webhook_received(
