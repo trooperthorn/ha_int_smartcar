@@ -2,6 +2,32 @@
 
 Dated decisions, each with the alternative that was rejected and why.
 
+## 2026-12-07: diagnostics carry no VIN, location or account identifiers
+
+A diagnostics dump is pasted into public issues, and it leaked in four places.
+`last_webhook_request_raw` kept the body of a rejected or unparsable request as
+one string, which `async_redact_data` cannot look inside. The parsed copy,
+`last_webhook_request`, kept the VIN, because the VIN signal carries it under
+the generic key `value`, along with the user id, the vehicle id and Smartcar's
+`webhookId`. The `data` and `signal_store` sections, the entry's `vehicles` and
+the entry's `unique_id` were keyed by, or made of, vehicle ids. The entry's
+`user_id` was not in `TO_REDACT` either.
+
+Now the raw body is replaced by its length and a note. Signals in the
+`Location` and `VehicleIdentification` groups are matched by code or group, in
+the parsed copy and in the coordinator data, and every value in their body is
+redacted while the keys stay. The `user` object is redacted whole and the
+`vehicle` object loses its id but keeps make, model and year. Vehicle ids are
+replaced by `vehicle_1`, `vehicle_2` and so on, in the entry's order, so the
+sections still line up. A final pass redacts any string that still contains one
+of the entry's own vehicle ids, VINs, user id, webhook id or cloudhook id.
+
+Rejected alternative: keep the raw body of a 401 so a signature mismatch can be
+reproduced byte for byte. That needs the exact bytes Smartcar signed, which no
+redacted form preserves, and a stale Application Management Token, the usual
+cause, is diagnosed from the 401 itself. The debug log still records the raw
+body for an operator who needs it and decides to share it.
+
 ## 2026-12-07: VERIFY answers only a token-shaped challenge
 
 The VERIFY answer is `HMAC-SHA256(management token, challenge)`, and the
