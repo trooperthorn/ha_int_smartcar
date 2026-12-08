@@ -5,6 +5,7 @@ from unittest.mock import AsyncMock, patch
 
 from homeassistant.const import CONF_WEBHOOK_ID
 from homeassistant.core import HomeAssistant
+from homeassistant.setup import async_setup_component
 import pytest
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
@@ -172,6 +173,9 @@ async def test_entry_diagnostics_carry_no_identifiers(
         # a truncated delivery still carries every identifier in its text.
         body = body[:-1]
 
+    # creating the client freezes the HTTP router, so the diagnostics
+    # component has to register its views before the delivery is posted.
+    assert await async_setup_component(hass, "diagnostics", {})
     client = await hass_client()
     response = await client.post(
         f"/api/webhook/{webhook_id}",
