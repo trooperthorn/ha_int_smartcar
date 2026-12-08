@@ -2,9 +2,11 @@
 
 import json
 import logging
+from unittest.mock import patch
 
 from homeassistant.const import CONF_WEBHOOK_ID
 from homeassistant.core import HomeAssistant
+from homeassistant.data_entry_flow import FlowResultType
 import pytest
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
@@ -13,7 +15,12 @@ from pytest_homeassistant_custom_component.common import (
 from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
 
 from custom_components.smartcar import webhooks as webhooks_module
-from custom_components.smartcar.const import CONF_APPLICATION_MANAGEMENT_TOKEN, DOMAIN
+from custom_components.smartcar.const import (
+    CONF_APPLICATION_MANAGEMENT_TOKEN,
+    CONF_POLL_PROFILE,
+    DOMAIN,
+)
+from custom_components.smartcar.polling import PollProfile
 from custom_components.smartcar.util import hmac_sha256_hexdigest
 
 from . import setup_added_integration
@@ -460,3 +467,69 @@ def test_log_webhook_summary_skips_non_dict_errors() -> None:
             "meta": {},
         }
     )
+
+
+@pytest.mark.usefixtures("current_request_with_host", "vehicle")
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+async def test_rotation_through_configure_revokes_the_old_url(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """The rotation procedure in SECURITY.md must stop the old URL working.
+
+    Turning Use webhooks off drops the webhook id from entry.data before the
+    reload, so unload cannot find the old id there. If the id registered at
+    setup is not the one unloaded, the old URL keeps answering VERIFY and
+    accepting signed deliveries after the user believes it was rotated.
+    """
+    await _setup_verify_entry(hass, mock_config_entry, "smartcar_old_hook")
+
+    async def configure(user_input: dict) -> None:
+        result = await hass.config_entries.options.async_init(
+            mock_config_entry.entry_id
+        )
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"],
+            user_input={CONF_POLL_PROFILE: PollProfile.TWICE_DAILY.value},
+        )
+        assert result["step_id"] == "webhooks"
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"], user_input=user_input
+        )
+        assert result["type"] is FlowResultType.CREATE_ENTRY
+        await hass.async_block_till_done()
+
+    with patch(
+        "homeassistant.components.webhook.async_generate_id",
+        return_value="smartcar_new_hook",
+    ):
+        await configure({"use_webhooks": False})
+        await configure(
+            {"use_webhooks": True, CONF_APPLICATION_MANAGEMENT_TOKEN: _VERIFY_TOKEN}
+        )
+
+    assert mock_config_entry.data[CONF_WEBHOOK_ID] == "smartcar_new_hook"
+
+    client = await hass_client()
+    challenge = "3a5c8f72-e6d9-4b1a-9f2e-8c7d6a5b4e3f"
+    verify = json.dumps({"eventType": "VERIFY", "data": {"challenge": challenge}})
+    answer = hmac_sha256_hexdigest(_VERIFY_TOKEN, challenge)
+
+    # Home Assistant answers an unregistered webhook id with an empty 200 and
+    # hands the request to nobody.
+    old = await client.post(
+        "/api/webhook/smartcar_old_hook",
+        data=verify,
+        headers={"Content-Type": "application/json"},
+    )
+    assert old.status == 200
+    assert answer not in await old.text()
+
+    new = await client.post(
+        "/api/webhook/smartcar_new_hook",
+        data=verify,
+        headers={"Content-Type": "application/json"},
+    )
+    assert new.status == 200
+    assert await new.json() == {"challenge": answer}

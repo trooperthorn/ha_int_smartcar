@@ -27,6 +27,11 @@ class SmartcarData:
     meta_coordinator: DataUpdateCoordinator
     budget: ApiBudget
     management: ManagementApi
+    # the webhook id this setup registers. unload has to remove exactly this
+    # id: the options flow rewrites entry.data before it schedules the reload,
+    # so by unload time entry.data may name a new id or none at all, and the
+    # old one would stay registered (and keep answering) until a restart.
+    webhook_id: str | None = None
 
 
 # the quality scale's strict-typing rule requires a typed config entry alias

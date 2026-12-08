@@ -163,6 +163,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: SmartcarConfigEntry) -> 
         meta_coordinator=meta_coordinator,
         budget=budget,
         management=ManagementApi(auth, async_get_clientsession(hass)),
+        webhook_id=entry.data.get(CONF_WEBHOOK_ID),
     )
     _register_vehicles(
         hass,
@@ -504,8 +505,12 @@ async def async_unload_entry(hass: HomeAssistant, entry: SmartcarConfigEntry) ->
         If the unload was successful.
     """
     _LOGGER.info("Unloading Smartcar entry %s", entry.entry_id)
-    if CONF_WEBHOOK_ID in entry.data:
-        webhook.async_unregister(hass, entry.data[CONF_WEBHOOK_ID])
+    # unregister the id this setup registered, not the one entry.data names
+    # now: turning webhooks off or changing them in Configure updates
+    # entry.data first, and the old URL must stop working when the entry
+    # reloads, because that is how a leaked URL is rotated (see SECURITY.md).
+    if webhook_id := entry.runtime_data.webhook_id:
+        webhook.async_unregister(hass, webhook_id)
     return bool(await hass.config_entries.async_unload_platforms(entry, PLATFORMS))
 
 

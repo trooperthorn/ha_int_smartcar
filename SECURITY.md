@@ -62,28 +62,36 @@ can send requests to it. What that lets them do is bounded:
 
 Treat the URL like a password anyway. Do not paste it into issues, forum
 posts, logs or screenshots. The integration hides its last segment in its own
-log lines, repair issues, events and diagnostics, and shows the full URL only
-on the integration's Configure screen, because pasting it into the Smartcar
-dashboard is what that screen is for.
+log lines, repair issues, events and diagnostics. It shows the full URL only
+to an administrator, on the setup and Reconfigure screens and on the
+integration's Configure screen, because pasting it into the Smartcar dashboard
+is what those screens are for.
 
 To rotate the URL after it has leaked:
 
 1. Open _Settings_ &rarr; _Devices & Services_ &rarr; _Smartcar_ &rarr;
    **Configure**, turn **Use webhooks** off, clear the Application Management
-   Token field, and submit. The entry reloads without a webhook, and the old
-   id is no longer registered.
+   Token field, and submit. The entry reloads, and the reload unregisters the
+   webhook id that was registered when the entry was set up, so the old URL
+   stops reaching the integration at once; no restart is needed. A request to
+   it from then on gets an empty 200 from Home Assistant and is handed to
+   nothing.
 2. Open **Configure** again, turn **Use webhooks** on, paste the Application
    Management Token, and submit. A new webhook id is generated and the screen
-   shows the new URL.
+   shows the new URL. The old id is not reused.
 3. In the Smartcar dashboard, put the new URL in both callback URI fields of
    the webhook and verify it again.
 
-With Home Assistant Cloud, the old cloudhook is only deleted when the
-integration entry itself is removed; until then it forwards to an id that is no
-longer registered, and Home Assistant ignores what arrives there. Removing and
-re-adding the integration rotates the URL as well. If the Application
-Management Token itself leaked, regenerate it in the Smartcar dashboard and
-paste the new one into **Configure**: it is the signing key on both ends.
+With Home Assistant Cloud, the integration does not delete the old cloudhook
+during a rotation: it deletes only the cloudhook for the webhook id the entry
+holds when the entry itself is removed, and after a rotation that is the new
+id. The old cloudhook stays in your Home Assistant Cloud preferences and keeps
+forwarding to the old webhook id, which step 1 unregistered, so Home Assistant
+answers with an empty 200 and passes nothing on. Removing and re-adding the
+integration also rotates the URL, and it deletes the cloudhook the entry holds
+at that moment. If the Application Management Token itself leaked, regenerate
+it in the Smartcar dashboard and paste the new one into **Configure**: it is
+the signing key on both ends.
 
 Releases are built by the Release workflow from a protected `main` and carry
 an SPDX SBOM, SHA-256 checksums, and build provenance attestations. HACS
