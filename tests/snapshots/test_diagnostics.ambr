@@ -450,7 +450,7 @@
     }),
     'version': 'v2',
     'webhook_health': None,
-    'webhook_url': 'http://10.10.10.10:8123/api/webhook/smartcar_test',
+    'webhook_url': 'http://10.10.10.10:8123/api/webhook/**REDACTED**',
   })
 # ---
 # name: test_entry_diagnostics_metadata[location_redaction]
@@ -1082,7 +1082,7 @@
     }),
     'version': 'v2',
     'webhook_health': None,
-    'webhook_url': 'http://10.10.10.10:8123/api/webhook/smartcar_test',
+    'webhook_url': 'http://10.10.10.10:8123/api/webhook/**REDACTED**',
   })
 # ---
 # name: test_entry_diagnostics_metadata[signature_validation_failure]
@@ -1715,6 +1715,6 @@
     }),
     'version': 'v2',
     'webhook_health': None,
-    'webhook_url': 'http://10.10.10.10:8123/api/webhook/smartcar_test',
+    'webhook_url': 'http://10.10.10.10:8123/api/webhook/**REDACTED**',
   })
 # ---

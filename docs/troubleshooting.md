@@ -46,19 +46,24 @@ Narrower scopes are available when the full log is too noisy:
 
 **What is not in the log.** The access token and the Application Management
 Token are redacted before anything is written, so a debug log is safe to attach
-to an issue. The webhook URL, the vehicle id and the VIN are present: they are
-not secrets, but a VIN identifies your car, so redact it if that matters to you.
+to an issue. The webhook URL is logged with its last path segment replaced by
+`**REDACTED**`, because that segment (the webhook or cloudhook id) lets anyone
+who has it post events to your instance. The vehicle id and the VIN are
+present: they are not secrets, but a VIN identifies your car, so redact it if
+that matters to you.
 
 ## What the key lines mean
 
 ### Startup
 
 ```text
-[custom_components.smartcar] Registering webhook at url: https://hooks.nabu.casa/...
+[custom_components.smartcar] Registering webhook at url: https://hooks.nabu.casa/**REDACTED**
 ```
 
-The webhook receiver is listening. **This URL is the one that belongs in both
-callback fields in the Smartcar dashboard.** If the line says "Webhooks are not
+The webhook receiver is listening. The host and path show where it listens;
+the secret last segment is hidden. **The full URL, the one that belongs in both
+callback fields in the Smartcar dashboard, is on the integration's Configure
+screen** (see the README's webhook setup, step 1). If the line says "Webhooks are not
 enabled" instead, no Application Management Token is configured and nothing can
 arrive.
 

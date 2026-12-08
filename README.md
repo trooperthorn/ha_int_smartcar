@@ -306,8 +306,10 @@ Turn on debug logging from the integration's own page: _Settings_ &rarr; _Device
 Registration, once per start:
 
 ```text
-[custom_components.smartcar] Registering webhook at url: https://hooks.nabu.casa/...
+[custom_components.smartcar] Registering webhook at url: https://hooks.nabu.casa/**REDACTED**
 ```
+
+The last path segment is a secret and is never logged; copy the full URL from the Configure screen (step 1).
 
 The verification challenge:
 

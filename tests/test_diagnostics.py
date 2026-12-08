@@ -1,5 +1,6 @@
 """Test Smartcar diagnostics."""
 
+import json
 from unittest.mock import AsyncMock, patch
 
 from homeassistant.const import CONF_WEBHOOK_ID
@@ -160,6 +161,14 @@ async def test_entry_diagnostics_webhook_health(
 
     for key, value in expected.items():
         assert diagnostics["webhook_health"][key] == value
+
+    # the webhook id is a bearer secret: matching uses the full URL, but the
+    # dump carries neither the id nor a URL that contains it.
+    assert (
+        diagnostics["webhook_url"] == "http://10.10.10.10:8123/api/webhook/**REDACTED**"
+    )
+    assert diagnostics["entry"]["data"][CONF_WEBHOOK_ID] == "**REDACTED**"
+    assert "smartcar_diag_test" not in json.dumps(diagnostics)
 
 
 async def test_entry_diagnostics_webhook_health_failure_is_swallowed(

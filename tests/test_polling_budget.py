@@ -869,7 +869,11 @@ async def test_no_matching_webhook_is_explained(
     assert "No Smartcar webhook has the callback URL Home Assistant expects" in (
         caplog.text
     )
-    assert "https://x/y" in caplog.text
+    # callback URIs are webhook URLs whose last segment is a bearer secret.
+    assert "https://x/**REDACTED**" in caplog.text
+    assert "https://x/y" not in caplog.text
+    webhook_id = mock_config_entry.data[CONF_WEBHOOK_ID]
+    assert webhook_id not in caplog.text
 
     issue_registry = ir.async_get(hass)
     issue = issue_registry.async_get_issue(
@@ -877,7 +881,13 @@ async def test_no_matching_webhook_is_explained(
     )
     assert issue is not None
     assert issue.translation_placeholders is not None
-    assert issue.translation_placeholders["seen_callback_uris"] == "https://x/y"
+    assert issue.translation_placeholders["seen_callback_uris"] == (
+        "https://x/**REDACTED**"
+    )
+    assert issue.translation_placeholders["callback_url"].endswith(
+        "/api/webhook/**REDACTED**"
+    )
+    assert webhook_id not in str(issue.translation_placeholders)
 
 
 @pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
