@@ -11,7 +11,8 @@
         'grant_type': 'authorization_code',
         'redirect_uri': 'https://example.com/auth/external/callback',
       }),
-      None,
+      dict({
+      }),
     ),
     tuple(
       'get',
@@ -82,7 +83,8 @@
         'grant_type': 'authorization_code',
         'redirect_uri': 'https://example.com/auth/external/callback',
       }),
-      None,
+      dict({
+      }),
     ),
     tuple(
       'get',
@@ -153,7 +155,8 @@
         'grant_type': 'authorization_code',
         'redirect_uri': 'https://example.com/auth/external/callback',
       }),
-      None,
+      dict({
+      }),
     ),
     tuple(
       'get',
@@ -224,7 +227,8 @@
         'grant_type': 'authorization_code',
         'redirect_uri': 'https://example.com/auth/external/callback',
       }),
-      None,
+      dict({
+      }),
     ),
     tuple(
       'get',
@@ -295,7 +299,8 @@
         'grant_type': 'authorization_code',
         'redirect_uri': 'https://example.com/auth/external/callback',
       }),
-      None,
+      dict({
+      }),
     ),
     tuple(
       'get',

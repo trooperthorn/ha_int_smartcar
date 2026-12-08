@@ -89,3 +89,20 @@ clients look for exactly that asset name on each release. The deterministic
 archive built by `scripts/build_release_artifacts.py` therefore keeps the
 name and keeps the contents of `custom_components/smartcar` as its root, which
 is what the previous `zip -r` step produced.
+
+## 2026-12-07: the update-listener-plus-reload findings in config_flow.py are false positives
+
+The stale-API scanner's `update-listener-plus-reload` rule reports the two
+`async_update_reload_and_abort` calls in `config_flow.py`, at the end of the
+reauth and reconfigure steps. Core 2026.12.0 reports that call only when the
+config entry has an update listener (`async_update_reload_and_abort` in
+`homeassistant/config_entries.py`), and this integration registers none:
+nothing in `custom_components/smartcar` calls `add_update_listener`. The
+options flow schedules its own reload when it changes the entry. Nothing is
+reported at runtime, so both calls stay.
+
+Rejected alternative:
+
+- Register an update listener that reloads the entry, and drop the explicit
+  reloads. The OAuth session writes every refreshed token to the entry data,
+  so the listener would also reload the integration on each token refresh.

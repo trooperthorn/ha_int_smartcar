@@ -3,5 +3,5 @@
   "name": "Smartcar",
   "render_readme": true,
   "zip_release": true,
-  "homeassistant": "2026.9.2"
+  "homeassistant": "2026.12.0"
 }

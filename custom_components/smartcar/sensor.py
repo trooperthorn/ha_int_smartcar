@@ -14,7 +14,6 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
-    PERCENTAGE,
     EntityCategory,
     UnitOfElectricCurrent,
     UnitOfElectricPotential,
@@ -22,6 +21,7 @@ from homeassistant.const import (
     UnitOfLength,
     UnitOfPower,
     UnitOfPressure,
+    UnitOfRatio,
     UnitOfSpeed,
     UnitOfTemperature,
     UnitOfTime,
@@ -122,7 +122,7 @@ SENSOR_TYPES: tuple[SmartcarSensorDescription, ...] = (
         value_cast=lambda pct: pct and round(pct * 100),
         device_class=SensorDeviceClass.BATTERY,
         state_class=SensorStateClass.MEASUREMENT,
-        native_unit_of_measurement=PERCENTAGE,
+        native_unit_of_measurement=UnitOfRatio.PERCENTAGE,
     ),
     SmartcarSensorDescription(
         key=EntityDescriptionKey.LOW_VOLTAGE_BATTERY_LEVEL,
@@ -131,7 +131,7 @@ SENSOR_TYPES: tuple[SmartcarSensorDescription, ...] = (
         value_cast=lambda pct: pct and round(pct * 100),
         device_class=SensorDeviceClass.BATTERY,
         state_class=SensorStateClass.MEASUREMENT,
-        native_unit_of_measurement=PERCENTAGE,
+        native_unit_of_measurement=UnitOfRatio.PERCENTAGE,
     ),
     SmartcarSensorDescription(
         key=EntityDescriptionKey.CHARGING_STATE,
@@ -175,7 +175,7 @@ SENSOR_TYPES: tuple[SmartcarSensorDescription, ...] = (
         value_key_path="internalcombustionengine-oillife.value",
         icon="mdi:oil-level",
         state_class=SensorStateClass.MEASUREMENT,
-        native_unit_of_measurement=PERCENTAGE,
+        native_unit_of_measurement=UnitOfRatio.PERCENTAGE,
     ),
     SmartcarSensorDescription(
         key=EntityDescriptionKey.FUEL,
@@ -195,7 +195,7 @@ SENSOR_TYPES: tuple[SmartcarSensorDescription, ...] = (
         value_cast=lambda pct: pct and round(pct * 100),
         icon="mdi:gas-station",
         state_class=SensorStateClass.MEASUREMENT,
-        native_unit_of_measurement=PERCENTAGE,
+        native_unit_of_measurement=UnitOfRatio.PERCENTAGE,
     ),
     SmartcarSensorDescription(
         key=EntityDescriptionKey.FUEL_RANGE,
@@ -486,7 +486,7 @@ async def async_setup_entry(  # noqa: RUF029
         SmartcarMetaSensor(
             meta_coordinator,
             description,
-            {"identifiers": {(DOMAIN, device_id)}},
+            device_id,
         )
         for vehicle_coordinator in coordinators.values()
         for description in META_SENSOR_TYPES
@@ -535,16 +535,14 @@ class SmartcarMetaSensor(CoordinatorEntity[DataUpdateCoordinator[Any]], SensorEn
         self,
         coordinator: DataUpdateCoordinator,
         description: SmartcarMetaEntityDescription,
-        device_info: DeviceInfo,
+        device_id: str,
     ) -> None:
         """Initialize."""
         super().__init__(coordinator)
 
-        (_, device_id) = next(iter(device_info["identifiers"]))
-
         self.entity_description = description
         self._attr_unique_id = f"{device_id}_{description.key}"
-        self._attr_device_info = device_info
+        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, device_id)})
 
     @property
     def native_value(self) -> str | int | float | dt.datetime | None:
@@ -619,7 +617,7 @@ class SmartcarBudgetSensor(CoordinatorEntity[SmartcarVehicleCoordinator], Sensor
 
         self.entity_description = description
         self._attr_unique_id = f"{device_id}_{description.key}"
-        self._attr_device_info = {"identifiers": {(DOMAIN, device_id)}}
+        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, device_id)})
 
     @property
     def native_value(self) -> int:
@@ -680,7 +678,7 @@ class SmartcarNextPollSensor(
             device_id = coordinator.vin
 
         self._attr_unique_id = f"{device_id}_{self.entity_description.key}"
-        self._attr_device_info = {"identifiers": {(DOMAIN, device_id)}}
+        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, device_id)})
 
     @property
     def native_value(self) -> dt.datetime | None:

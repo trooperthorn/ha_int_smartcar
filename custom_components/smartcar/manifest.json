@@ -4,11 +4,17 @@
   "after_dependencies": [
     "cloud"
   ],
+  "categories": [
+    "vehicles_transport.cars_evs"
+  ],
   "codeowners": [
     "@tube0013",
     "@wbyoung"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "dependencies": [
     "application_credentials",
     "webhook"

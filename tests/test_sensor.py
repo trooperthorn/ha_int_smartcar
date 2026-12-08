@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import datetime as dt
 from operator import itemgetter
 from typing import Any, cast
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch
 
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, State
@@ -14,13 +14,13 @@ from homeassistant.helpers.entity_component import async_update_entity
 from homeassistant.helpers.restore_state import STORAGE_KEY as RESTORE_STATE_KEY
 from homeassistant.util.dt import utcnow
 import pytest
-from pytest_homeassistant_custom_component.common import (
+from pytest_homeassistant.common import (
     MockConfigEntry,
     async_fire_time_changed,
     async_mock_restore_state_shutdown_restart,
     mock_restore_cache_with_extra_data,
 )
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 from syrupy.assertion import SnapshotAssertion
 
 from custom_components.smartcar import sensor as sensor_module
@@ -394,6 +394,35 @@ async def test_polling_v3_sensor(
 
     assert aioclient_mock.call_count == 0
     assert "Unsupported update requests for: low_voltage_battery_level" in caplog.text
+
+
+@pytest.mark.usefixtures("enable_all_entities")
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+async def test_entity_id_change_applies_in_place(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    vehicle: AsyncMock,
+    entity_registry: er.EntityRegistry,
+) -> None:
+    """Test an entity_id change is applied in place, without a re-add."""
+    old_entity_id = "sensor.vw_id_4_battery"
+    new_entity_id = "sensor.renamed_battery"
+
+    await setup_integration(hass, mock_config_entry)
+    old_state = hass.states.get(old_entity_id)
+    assert old_state is not None
+    assert old_state.state == "68"
+
+    with patch.object(SmartcarEntity, "async_added_to_hass", autospec=True) as added:
+        entity_registry.async_update_entity(old_entity_id, new_entity_id=new_entity_id)
+        await hass.async_block_till_done()
+
+    # removing the entity and adding it again would run async_added_to_hass
+    added.assert_not_called()
+    assert hass.states.get(old_entity_id) is None
+    new_state = hass.states.get(new_entity_id)
+    assert new_state is not None
+    assert new_state.state == old_state.state
 
 
 @pytest.mark.usefixtures("enable_specified_entities")

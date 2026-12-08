@@ -4,11 +4,11 @@ import importlib
 
 import datetime as dt
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import (
+from pytest_homeassistant.common import (
     MockConfigEntry,
     load_json_array_fixture,
 )
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.smartcar.const import DOMAIN
 from custom_components.smartcar.types import APIVersion

@@ -69,6 +69,9 @@
     "batch_update_error": {
       "message": "An error occurred while retrieving vehicle state from the Smartcar API: {error}"
     },
+    "update_unreachable": {
+      "message": "Smartcar could not be reached: {error}"
+    },
     "budget_exhausted": {
       "message": "This vehicle has used {used} of its {budget} Smartcar API calls this period, and {reserve} are reserved for commands. Subscribe the vehicle to a webhook, or wait for the allowance to reset."
     },

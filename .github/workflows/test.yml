@@ -30,8 +30,8 @@ jobs:
       - name: Verify runtime versions
         run: >-
           python -c "from importlib.metadata import version; import sys;
-          assert version('homeassistant') == '2026.9.2';
-          assert sys.version_info[:2] == (3, 14)"
+          assert version('homeassistant') == '2026.12.0', version('homeassistant');
+          assert sys.version_info >= (3, 14, 2), sys.version"
       - name: Test with pytest
         run: pytest -p no:sugar
       - name: Validate coverage

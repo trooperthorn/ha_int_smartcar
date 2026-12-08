@@ -94,6 +94,8 @@ rules:
     comment: |
       Structural signal errors are logged once at debug rather than repeatedly
       at error, and a skipped poll explains the allowance and the reserve.
+      When Smartcar or its token endpoint cannot be reached, the coordinator
+      raises UpdateFailedUnreachable, which core logs once at info.
   parallel-updates:
     status: done
     comment: |
