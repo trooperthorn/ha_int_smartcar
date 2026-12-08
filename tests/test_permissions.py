@@ -16,11 +16,8 @@ from aiohttp import ClientError
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    load_json_object_fixture,
-)
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant.common import MockConfigEntry, load_json_object_fixture
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.smartcar import async_migrate_entry
 from custom_components.smartcar.const import DOMAIN
