@@ -45,12 +45,23 @@ Narrower scopes are available when the full log is too noisy:
 | `custom_components.smartcar.config_flow` | The setup flow |
 
 **What is not in the log.** The access token and the Application Management
-Token are redacted before anything is written, so a debug log is safe to attach
-to an issue. The webhook URL is logged with its last path segment replaced by
-`**REDACTED**`, because that segment (the webhook or cloudhook id) lets anyone
-who has it post events to your instance. The vehicle id and the VIN are
-present: they are not secrets, but a VIN identifies your car, so redact it if
-that matters to you.
+Token are redacted before anything is written. The webhook URL is logged with
+its last path segment replaced by `**REDACTED**`, because that segment (the
+webhook or cloudhook id) is a bearer secret: anyone who has it can send requests
+to your instance. [SECURITY.md](../SECURITY.md#the-webhook-url-is-a-bearer-secret)
+explains what such a request can and cannot do, and how to rotate the URL.
+
+**What is in the log.** The vehicle id and the VIN are present, and the
+`Received JSON from Smartcar` lines carry each raw delivery, which includes the
+Smartcar user id and, when the vehicle reports it, its precise location. None of
+these is a credential, but together they identify you, your car and where it
+was, so redact them before attaching a debug log to a public issue. A
+diagnostics download redacts all of them for you.
+
+**Never paste the full webhook URL** from the Configure screen into an issue,
+a forum post or a screenshot. Nobody needs it to help you: the redacted form in
+the log and the diagnostics shows the host and path, which is what a mismatch
+is diagnosed from.
 
 ## What the key lines mean
 
@@ -143,6 +154,18 @@ grant does not cover that signal. Reconfigure to re-run Connect.
 
 The dashboard's **Verify** reached your instance. If pressing Verify produces
 no line at all, the callback URI is not pointing here.
+
+```text
+[custom_components.smartcar.webhooks] Rejected a malformed VERIFY challenge (deliveryId=...)
+```
+
+A `VERIFY` arrived whose challenge was missing, was not a string, or was not
+1 to 128 letters, digits, `_` and `-`, and it was answered with a 400 instead of
+a digest. The challenges Smartcar documents fit that shape. If this line
+appears right after you press Verify, Smartcar has changed its challenge
+format: open an issue quoting the line, without the URL. If it appears when
+nobody pressed Verify, someone else holds your webhook URL: rotate it as
+described in [SECURITY.md](../SECURITY.md#the-webhook-url-is-a-bearer-secret).
 
 ```text
 [custom_components.smartcar.webhooks] Validating signature
