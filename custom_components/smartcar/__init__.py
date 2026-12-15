@@ -46,7 +46,12 @@ from .errors import (
     UnsupportedUserConfigurationError,
 )
 from .management import ManagementApi, webhook_health, webhook_id_matching_url
-from .polling import PollProfile, presence_transition_wants_poll, resolve_settings
+from .polling import (
+    PollProfile,
+    charge_transition_wants_poll,
+    presence_transition_wants_poll,
+    resolve_settings,
+)
 from .services import async_setup_services
 from .types import APIVersion, SmartcarConfigEntry, SmartcarData
 from .util import api_version_for_client_id
@@ -230,6 +235,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: SmartcarConfigEntry) -> 
     )
 
     async_setup_presence_trigger(hass, entry)
+    async_setup_charge_trigger(hass, entry)
 
     if entry.options.get(CONF_AUTO_SUBSCRIBE) and CONF_WEBHOOK_ID in entry.data:
         entry.async_create_background_task(
@@ -285,6 +291,45 @@ def async_setup_presence_trigger(
     _LOGGER.debug(
         "Watching %s for presence changes that should refresh the vehicles",
         ", ".join(settings.presence_entities),
+    )
+
+
+@callback
+def async_setup_charge_trigger(hass: HomeAssistant, entry: SmartcarConfigEntry) -> None:
+    """Poll when a watched charger entity changes state.
+
+    A wall charger reports a session ending as it happens. The vehicle's own
+    cloud does not, so the charger is the trigger and the battery level is the
+    question. The daily event cap and the budget reserve apply as they do to
+    presence.
+    """
+    settings = resolve_settings(dict(entry.options))
+
+    if not settings.charge_entities:
+        return
+
+    async def _handle(event: Event[EventStateChangedData]) -> None:
+        old_state = event.data["old_state"]
+        new_state = event.data["new_state"]
+
+        if not charge_transition_wants_poll(
+            old_state.state if old_state else None,
+            new_state.state if new_state else None,
+        ):
+            return
+
+        reason = f"{event.data['entity_id']} is now {new_state.state if new_state else 'unknown'}"
+
+        for coordinator in entry.runtime_data.coordinators.values():
+            await coordinator.async_request_event_poll(reason)
+
+    entry.async_on_unload(
+        async_track_state_change_event(hass, list(settings.charge_entities), _handle)
+    )
+
+    _LOGGER.debug(
+        "Watching %s for charger changes that should refresh the vehicles",
+        ", ".join(settings.charge_entities),
     )
 
 

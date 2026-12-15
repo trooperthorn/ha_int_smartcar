@@ -47,6 +47,7 @@ from .const import (
     CONF_APPLICATION_MANAGEMENT_TOKEN,
     CONF_AUTO_SUBSCRIBE,
     CONF_BUDGET_RESERVE,
+    CONF_CHARGE_ENTITIES,
     CONF_CLOUDHOOK,
     CONF_DAILY_EVENT_CAP,
     CONF_LOW_BATTERY,
@@ -116,6 +117,11 @@ POLLING_SCHEMA = {
     ),
     probatio.Optional(CONF_POLL_ON_LEAVE_HOME, default=True): bool,
     probatio.Optional(CONF_POLL_ON_ARRIVE_HOME, default=False): bool,
+    probatio.Optional(CONF_CHARGE_ENTITIES, default=list): EntitySelector(
+        EntitySelectorConfig(
+            domain=["sensor", "binary_sensor", "switch"], multiple=True
+        )
+    ),
     probatio.Optional(CONF_LOW_BATTERY, default=DEFAULT_LOW_BATTERY): NumberSelector(
         NumberSelectorConfig(min=0, max=100, step=5, mode=NumberSelectorMode.SLIDER)
     ),

@@ -80,6 +80,52 @@ Watching them costs nothing. The rules:
 Arrival is off by default: leaving is when the car's location and state change,
 arriving usually just confirms what you already know.
 
+## Charger
+
+Pick a wall charger's status entity (a `sensor`, `binary_sensor` or `switch`)
+under **Charger entities to watch**. Each change between two known states then
+triggers a refresh, so the battery level is read when a charge starts and when
+it ends, instead of whenever the schedule next comes round.
+
+The rules:
+
+- A change to or from `unknown` or `unavailable` is ignored, so a cloud charger
+  dropping out and coming back does not spend a call.
+- Charger refreshes share the daily cap with presence. A plug in, a start and a
+  finish are three changes, and a charger that an automation starts and stops
+  through the day will reach the default cap of four before the session ends.
+  Raise the cap, or watch an entity that changes less often.
+- The refresh is one billed `/signals` read, like any other.
+
+The refresh starts when the charger changes, and takes a few seconds. An
+automation triggered by the same change must wait for it before reading the
+battery sensor:
+
+```yaml
+automation:
+  - alias: Ask how to charge only when the car is not already full
+    triggers:
+      - trigger: state
+        entity_id: sensor.garage_ev_charger_status
+        to: Connected
+    actions:
+      - wait_for_trigger:
+          - trigger: state
+            entity_id: sensor.vw_id_buzz_battery
+        timeout: "00:01:00"
+      - condition: template
+        value_template: >-
+          {{ states('sensor.vw_id_buzz_battery') | float(0)
+             < states('number.vw_id_buzz_charge_limit') | float(100) }}
+      - action: notify.mobile_app_phone
+        data:
+          message: How would you like to charge the car?
+```
+
+Unverified: how soon after a session ends the manufacturer's cloud reports the
+new level. Without a webhook subscription Smartcar's own copy can be up to a
+day old, and a refresh returns that copy.
+
 ## The reserve
 
 **Calls reserved for commands** (default 50) are never spent on polling. When
