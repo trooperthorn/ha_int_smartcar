@@ -87,6 +87,7 @@ class PollSettings:
     presence_entities: tuple[str, ...] = ()
     poll_on_leave_home: bool = True
     poll_on_arrive_home: bool = False
+    charge_entities: tuple[str, ...] = ()
     low_battery: int = DEFAULT_LOW_BATTERY
     daily_event_cap: int = DEFAULT_DAILY_EVENT_CAP
 
@@ -128,7 +129,8 @@ class PollSettings:
         if (interval := self.scheduled_interval) is not None:
             scheduled = int(timedelta(days=30) / interval)
 
-        events = self.daily_event_cap * 30 if self.watches_presence else 0
+        watches_events = self.watches_presence or bool(self.charge_entities)
+        events = self.daily_event_cap * 30 if watches_events else 0
 
         return scheduled + events
 
@@ -140,6 +142,7 @@ def resolve_settings(options: dict[str, Any]) -> PollSettings:
         The resolved settings.
     """
     from .const import (  # noqa: PLC0415
+        CONF_CHARGE_ENTITIES,
         CONF_DAILY_EVENT_CAP,
         CONF_LOW_BATTERY,
         CONF_POLL_INTERVAL_HOURS,
@@ -168,6 +171,7 @@ def resolve_settings(options: dict[str, Any]) -> PollSettings:
         presence_entities=tuple(options.get(CONF_PRESENCE_ENTITIES, ()) or ()),
         poll_on_leave_home=options.get(CONF_POLL_ON_LEAVE_HOME, True),
         poll_on_arrive_home=options.get(CONF_POLL_ON_ARRIVE_HOME, False),
+        charge_entities=tuple(options.get(CONF_CHARGE_ENTITIES, ()) or ()),
         low_battery=options.get(CONF_LOW_BATTERY, DEFAULT_LOW_BATTERY),
         daily_event_cap=options.get(CONF_DAILY_EVENT_CAP, DEFAULT_DAILY_EVENT_CAP),
     )
@@ -233,6 +237,25 @@ def anyone_away(hass: HomeAssistant, entities: Iterable[str]) -> bool:
         for entity_id in entities
         if (state := hass.states.get(entity_id)) is not None
     )
+
+
+def charge_transition_wants_poll(old_state: str | None, new_state: str | None) -> bool:
+    """Whether a watched charger entity changing is worth one call.
+
+    The charger sees a session start and stop the moment it happens, which is
+    exactly when the battery level is worth reading. Only a change between two
+    known states counts: a cloud charger dropping out and coming back says
+    nothing about the car and must not spend a call.
+
+    Returns:
+        True when this transition should trigger a poll.
+    """
+    unknown = {None, STATE_UNKNOWN, STATE_UNAVAILABLE}
+
+    if old_state in unknown or new_state in unknown:
+        return False
+
+    return old_state != new_state
 
 
 def charge_wants_attention(
