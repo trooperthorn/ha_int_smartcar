@@ -40,6 +40,7 @@ from custom_components.smartcar.const import (
     CONF_APPLICATION_MANAGEMENT_TOKEN,
     CONF_AUTO_SUBSCRIBE,
     CONF_BUDGET_RESERVE,
+    CONF_CHARGE_ENTITIES,
     CONF_MONTHLY_BUDGET,
     CONF_POLL_INTERVAL_HOURS,
     CONF_POLL_PROFILE,
@@ -52,6 +53,7 @@ from custom_components.smartcar.polling import (
     PollProfile,
     PollSettings,
     anyone_away,
+    charge_transition_wants_poll,
     charge_wants_attention,
     is_away,
     presence_transition_wants_poll,
@@ -277,6 +279,50 @@ def test_charge_state_worth_a_call(
     assert charge_wants_attention(settings, level, is_charging=charging) is expected
 
 
+@pytest.mark.parametrize(
+    ("old", "new", "expected"),
+    [
+        ("Charging", "Connected", True),
+        ("Disconnected", "Connected", True),
+        ("Connected", "Connected", False),
+        (STATE_UNAVAILABLE, "Connected", False),
+        ("Charging", STATE_UNAVAILABLE, False),
+        (STATE_UNKNOWN, "Charging", False),
+        (None, "Charging", False),
+        ("Charging", None, False),
+    ],
+    ids=[
+        "charge_ended",
+        "plugged_in",
+        "attribute_only_change",
+        "charger_came_back",
+        "charger_dropped_out",
+        "waking_from_unknown",
+        "first_ever_state",
+        "entity_removed",
+    ],
+)
+def test_only_real_charger_changes_poll(
+    old: str | None, new: str | None, expected: bool
+) -> None:
+    """A charger changing between two known states is worth one call.
+
+    A cloud charger that drops out and comes back says nothing about the car.
+    """
+    assert charge_transition_wants_poll(old, new) is expected
+
+
+def test_monthly_estimate_counts_charger_events_at_their_cap() -> None:
+    """Watching a charger can spend the event cap, so the ceiling includes it."""
+    settings = PollSettings(
+        profile=PollProfile.TWICE_DAILY,
+        charge_entities=("sensor.charger_status",),
+        daily_event_cap=2,
+    )
+
+    assert settings.monthly_estimate() == 60 + 60
+
+
 def test_unknown_profile_falls_back_rather_than_failing() -> None:
     """A profile this version does not know must not break setup."""
     settings = resolve_settings({CONF_POLL_PROFILE: "from_the_future"})
@@ -291,8 +337,11 @@ def test_settings_resolve_from_stored_options() -> None:
             CONF_POLL_PROFILE: PollProfile.INTERVAL.value,
             CONF_POLL_INTERVAL_HOURS: 8,
             CONF_PRESENCE_ENTITIES: ["person.sean", "device_tracker.van"],
+            CONF_CHARGE_ENTITIES: ["sensor.charger_status"],
         }
     )
+
+    assert settings.charge_entities == ("sensor.charger_status",)
 
     assert settings.profile is PollProfile.INTERVAL
     assert settings.interval == timedelta(hours=8)
@@ -605,6 +654,53 @@ async def test_presence_noise_does_not_refresh(
         await hass.async_block_till_done()
 
         assert not mock_refresh.called
+
+
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+@pytest.mark.parametrize("client_id_version", ["v3"])
+@pytest.mark.parametrize(
+    ("before", "after", "refreshes"),
+    [
+        ("Charging", "Connected", True),
+        (STATE_UNAVAILABLE, "Connected", False),
+    ],
+    ids=["charge_ended", "charger_came_back"],
+)
+async def test_charger_change_refreshes_the_vehicle(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    vehicle: dict,
+    before: str,
+    after: str,
+    refreshes: bool,
+) -> None:
+    """The charger knows the session ended before the car's cloud says so.
+
+    Asking the car at that moment is what lets an automation compare the
+    battery level with the charge limit instead of guessing.
+    """
+    hass.states.async_set("sensor.charger_status", before)
+    mock_config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        mock_config_entry,
+        options={
+            CONF_POLL_PROFILE: PollProfile.ON_DEMAND.value,
+            CONF_CHARGE_ENTITIES: ["sensor.charger_status"],
+        },
+    )
+
+    await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    coordinator = next(iter(mock_config_entry.runtime_data.coordinators.values()))
+
+    with patch.object(
+        coordinator, "async_request_refresh", AsyncMock()
+    ) as mock_refresh:
+        hass.states.async_set("sensor.charger_status", after)
+        await hass.async_block_till_done()
+
+        assert mock_refresh.called is refreshes
 
 
 @pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
@@ -1391,3 +1487,38 @@ async def test_forced_refresh_spends_the_reserve_once(
 
     await coordinator.async_refresh()
     assert aioclient_mock.call_count == requests + 1
+
+
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+@pytest.mark.parametrize("client_id_version", ["v3"])
+@pytest.mark.parametrize(("webhooks", "reads"), [(False, 1), (True, 0)])
+async def test_charger_change_only_reads_without_webhooks(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    vehicle: dict,
+    aioclient_mock: AiohttpClientMocker,
+    webhooks: bool,
+    reads: int,
+) -> None:
+    """A webhook fed vehicle spends neither a call nor a daily slot."""
+    hass.states.async_set("sensor.charger_status", "Charging")
+    mock_config_entry.add_to_hass(hass)
+    data = {**mock_config_entry.data}
+    if webhooks:
+        data[CONF_APPLICATION_MANAGEMENT_TOKEN] = "mock_amt"
+    hass.config_entries.async_update_entry(
+        mock_config_entry,
+        data=data,
+        options={CONF_CHARGE_ENTITIES: ["sensor.charger_status"]},
+    )
+    await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    coordinator = next(iter(mock_config_entry.runtime_data.coordinators.values()))
+    requests = aioclient_mock.call_count
+
+    hass.states.async_set("sensor.charger_status", "Connected")
+    await hass.async_block_till_done()
+
+    assert aioclient_mock.call_count == requests + reads
+    assert coordinator._event_polls_today == reads

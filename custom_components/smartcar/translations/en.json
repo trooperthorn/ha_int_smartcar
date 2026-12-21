@@ -135,6 +135,7 @@
           "presence_entities": "People or device trackers to watch",
           "poll_on_leave_home": "Refresh when someone leaves home",
           "poll_on_arrive_home": "Refresh when someone arrives home",
+          "charge_entities": "Charger entities to watch",
           "low_battery_threshold": "Treat the battery as low below this percentage",
           "daily_event_cap": "Maximum event driven refreshes per day",
           "monthly_budget": "API calls allowed per vehicle per month",
@@ -144,6 +145,7 @@
         "data_description": {
           "poll_profile": "Webhooks only makes no scheduled calls at all and is the cheapest and freshest option. On demand only refreshes when an automation or the Refresh action asks, plus once a day if someone is away from home.",
           "presence_entities": "Where the people are is free to watch. A phone leaving home is a better reason to ask the car where it is than a timer is.",
+          "charge_entities": "For example a wall charger's status sensor. Each change between two known states refreshes the vehicle, so the battery level is current when a charge starts or ends. Counts against the daily cap below.",
           "daily_event_cap": "Stops a device tracker that flaps between home and away from spending a month of allowance in an afternoon.",
           "budget_reserve": "Commands are billed from the same allowance. These calls are never spent on polling, so a lock or a charge stop always has room."
         }
