@@ -43,7 +43,9 @@ an application can have several for other consumers and subscribing to the
 wrong one sends this instance nothing.
 
 While a management token is configured, scheduled polling is **off entirely**.
-The webhook is the data source.
+The webhook is the data source. Presence events do not poll either, and do not
+use up the daily cap. The `smartcar.refresh_vehicle` action still makes one
+billed read, because it was asked for.
 
 ## Polling profiles
 

@@ -217,7 +217,7 @@ async def _refresh_vehicle(call: ServiceCall, *, hass: HomeAssistant) -> None:
                 },
             )
 
-        await coordinator.async_request_refresh()
+        await coordinator.async_request_manual_refresh(force=force)
 
 
 def async_setup_services(hass: HomeAssistant) -> None:

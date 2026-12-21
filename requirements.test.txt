@@ -7,3 +7,5 @@ pytest-cov==7.1.0
 # and Dependabot see it, and the two only resolve together.
 pytest-homeassistant==2026.12.0
 homeassistant==2026.12.0
+# habluetooth 10 removed recover_adapter, which this harness patches in every test.
+habluetooth==9.0.0

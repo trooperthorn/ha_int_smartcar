@@ -23,6 +23,8 @@ from custom_components.smartcar.const import (
     CONF_APPLICATION_ID,
     CONF_APPLICATION_MANAGEMENT_TOKEN,
     CONF_CLOUDHOOK,
+    CONF_LOW_BATTERY,
+    CONF_MONTHLY_BUDGET,
     CONF_POLL_PROFILE,
     DEFAULT_NAME,
     DOMAIN,
@@ -1328,3 +1330,41 @@ async def test_options_flow(
             assert compare_entry_data == expected_data
 
         await hass.async_block_till_done()
+
+
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+@pytest.mark.parametrize("starting_options", [{}, {CONF_MONTHLY_BUDGET: 900}])
+async def test_options_flow_keeps_polling_options(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    starting_options: dict,
+) -> None:
+    """The polling answers and any earlier options survive the end of the flow."""
+    mock_config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(mock_config_entry, options=starting_options)
+
+    with patch("custom_components.smartcar.async_setup_entry", return_value=True):
+        await hass.config_entries.async_setup(mock_config_entry.entry_id)
+        await hass.async_block_till_done()
+
+        result = await hass.config_entries.options.async_init(
+            mock_config_entry.entry_id
+        )
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"],
+            user_input={
+                CONF_POLL_PROFILE: PollProfile.TWICE_DAILY.value,
+                CONF_LOW_BATTERY: 35,
+                **starting_options,
+            },
+        )
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"], user_input={"use_webhooks": False}
+        )
+        await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    options = mock_config_entry.options
+    assert options[CONF_POLL_PROFILE] == PollProfile.TWICE_DAILY.value
+    assert options[CONF_LOW_BATTERY] == 35
+    assert options.items() >= starting_options.items()

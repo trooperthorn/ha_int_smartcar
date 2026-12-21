@@ -576,15 +576,15 @@ class SmartcarOptionsFlow(OptionsFlow):
             entry_data.pop(CONF_CLOUDHOOK, None)
 
         if user_input is not None and not errors:
+            options = {**self.config_entry.options, **self._poll_options}
             changed = self.hass.config_entries.async_update_entry(
                 self.config_entry,
                 data=entry_data,
-                options={**self.config_entry.options, **self._poll_options},
+                options=options,
             )
 
-            # this flow writes to entry.data, not entry.options, so
-            # OptionsFlowWithReload would never fire: it reloads on changed
-            # options only. the entry carries no update listener either, by
+            # OptionsFlowWithReload would miss a change to entry.data: it
+            # reloads on changed options only. the entry carries no update listener either, by
             # design, because combining one with the reloads in the config flow
             # is an error from 2026.12. so the reload is explicit here.
             if changed:
@@ -592,8 +592,10 @@ class SmartcarOptionsFlow(OptionsFlow):
                     self.config_entry.entry_id
                 )
 
+            # home assistant stores this as entry.options, replacing what is
+            # there, so it has to be the full set.
             return self.async_create_entry(
-                data={},
+                data=options,
                 description_placeholders=description_placeholders,
             )
 
