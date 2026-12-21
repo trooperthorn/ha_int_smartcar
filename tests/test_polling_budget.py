@@ -26,6 +26,7 @@ from homeassistant.helpers import issue_registry as ir
 from multidict import CIMultiDict, CIMultiDictProxy
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 from yarl import URL
 
 from custom_components.smartcar import async_subscribe_vehicles
@@ -1318,3 +1319,75 @@ async def test_next_poll_sensor_is_quiet_for_a_webhook_fed_vehicle(
     assert state is not None
     assert state.state == STATE_UNKNOWN
     assert state.attributes["paused_reason"] == "webhook_only"
+
+
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+@pytest.mark.parametrize("client_id_version", ["v3"])
+@pytest.mark.parametrize("automatic_polls_off", ["webhooks", "polling_disabled"])
+async def test_refresh_action_reads_when_automatic_polls_are_off(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    vehicle: dict,
+    aioclient_mock: AiohttpClientMocker,
+    automatic_polls_off: str,
+) -> None:
+    """Asking for a reading gets one; a presence event makes and claims none."""
+    hass.states.async_set("person.sean", "home")
+    mock_config_entry.add_to_hass(hass)
+    data = {**mock_config_entry.data}
+    if automatic_polls_off == "webhooks":
+        data[CONF_APPLICATION_MANAGEMENT_TOKEN] = "mock_amt"
+    hass.config_entries.async_update_entry(
+        mock_config_entry,
+        data=data,
+        options={CONF_PRESENCE_ENTITIES: ["person.sean"]},
+        pref_disable_polling=automatic_polls_off == "polling_disabled",
+    )
+    await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    coordinator = next(iter(mock_config_entry.runtime_data.coordinators.values()))
+    used = coordinator.budget.used(coordinator.vehicle_id)
+    requests = aioclient_mock.call_count
+
+    hass.states.async_set("person.sean", "not_home")
+    await hass.async_block_till_done()
+
+    assert aioclient_mock.call_count == requests
+    assert coordinator._event_polls_today == 0
+
+    await hass.services.async_call(
+        DOMAIN,
+        "refresh_vehicle",
+        {"config_entry": mock_config_entry.entry_id},
+        blocking=True,
+    )
+
+    assert aioclient_mock.call_count == requests + 1
+    assert coordinator.budget.used(coordinator.vehicle_id) == used + 1
+
+
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+@pytest.mark.parametrize("client_id_version", ["v3"])
+async def test_forced_refresh_spends_the_reserve_once(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    vehicle: dict,
+    aioclient_mock: AiohttpClientMocker,
+) -> None:
+    """`force` reaches the vehicle, and the next scheduled poll is still held."""
+    await setup_integration(hass, mock_config_entry)
+    coordinator = next(iter(mock_config_entry.runtime_data.coordinators.values()))
+    await coordinator.budget.async_record(coordinator.vehicle_id, calls=460)
+    requests = aioclient_mock.call_count
+
+    await hass.services.async_call(
+        DOMAIN,
+        "refresh_vehicle",
+        {"config_entry": mock_config_entry.entry_id, "force": True},
+        blocking=True,
+    )
+    assert aioclient_mock.call_count == requests + 1
+
+    await coordinator.async_refresh()
+    assert aioclient_mock.call_count == requests + 1
