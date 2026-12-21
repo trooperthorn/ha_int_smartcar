@@ -1487,3 +1487,38 @@ async def test_forced_refresh_spends_the_reserve_once(
 
     await coordinator.async_refresh()
     assert aioclient_mock.call_count == requests + 1
+
+
+@pytest.mark.parametrize("vehicle_fixture", ["vw_id_4"])
+@pytest.mark.parametrize("client_id_version", ["v3"])
+@pytest.mark.parametrize(("webhooks", "reads"), [(False, 1), (True, 0)])
+async def test_charger_change_only_reads_without_webhooks(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    vehicle: dict,
+    aioclient_mock: AiohttpClientMocker,
+    webhooks: bool,
+    reads: int,
+) -> None:
+    """A webhook fed vehicle spends neither a call nor a daily slot."""
+    hass.states.async_set("sensor.charger_status", "Charging")
+    mock_config_entry.add_to_hass(hass)
+    data = {**mock_config_entry.data}
+    if webhooks:
+        data[CONF_APPLICATION_MANAGEMENT_TOKEN] = "mock_amt"
+    hass.config_entries.async_update_entry(
+        mock_config_entry,
+        data=data,
+        options={CONF_CHARGE_ENTITIES: ["sensor.charger_status"]},
+    )
+    await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    coordinator = next(iter(mock_config_entry.runtime_data.coordinators.values()))
+    requests = aioclient_mock.call_count
+
+    hass.states.async_set("sensor.charger_status", "Connected")
+    await hass.async_block_till_done()
+
+    assert aioclient_mock.call_count == requests + reads
+    assert coordinator._event_polls_today == reads

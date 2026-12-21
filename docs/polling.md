@@ -43,8 +43,8 @@ an application can have several for other consumers and subscribing to the
 wrong one sends this instance nothing.
 
 While a management token is configured, scheduled polling is **off entirely**.
-The webhook is the data source. Presence events do not poll either, and do not
-use up the daily cap. The `smartcar.refresh_vehicle` action still makes one
+The webhook is the data source. Presence and charger events do not poll either,
+and do not use up the daily cap. The `smartcar.refresh_vehicle` action still makes one
 billed read, because it was asked for.
 
 ## Polling profiles
@@ -96,7 +96,11 @@ The rules:
 - Charger refreshes share the daily cap with presence. A plug in, a start and a
   finish are three changes, and a charger that an automation starts and stops
   through the day will reach the default cap of four before the session ends.
-  Raise the cap, or watch an entity that changes less often.
+  Raise the cap, or watch an entity that changes less often. Pick a status
+  entity, not a power, current or energy reading: every new number counts as a
+  change, so one of those uses up the cap within minutes.
+- With webhooks on, a charger change does not poll and does not use up the
+  cap. The webhook reports the change instead.
 - The refresh is one billed `/signals` read, like any other.
 
 The refresh starts when the charger changes, and takes a few seconds. An
