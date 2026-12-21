@@ -643,6 +643,7 @@ class SmartcarVehicleCoordinator(DataUpdateCoordinator):
         self.settings = resolve_settings(dict(entry.options))
         self._event_polls_today = 0
         self._event_poll_day: dt.date | None = None
+        self._force_next_poll = False
         self._live_webhook_seen = False
         # the most recent poll's shape, kept for diagnostics: what the store
         # actually held, and which codes it returned that map to no entity.
@@ -817,6 +818,14 @@ class SmartcarVehicleCoordinator(DataUpdateCoordinator):
         Returns:
             True when a refresh was actually made.
         """
+        if self._automatic_polls_off:
+            _LOGGER.debug(
+                "Coordinator %s: not polling because %s, automatic polls are off",
+                self.name,
+                reason,
+            )
+            return False
+
         if not self._claim_event_poll():
             return False
 
@@ -838,6 +847,29 @@ class SmartcarVehicleCoordinator(DataUpdateCoordinator):
         await self.async_request_refresh()
 
         return True
+
+    async def async_request_manual_refresh(self, *, force: bool = False) -> None:
+        """Read the vehicle because the user asked, whatever feeds it otherwise.
+
+        Naming the entities is what makes this an explicit request, so it still
+        reads when a webhook or the disabled polling setting stops the
+        automatic polls. `force` lets this one read spend the reserve.
+        """
+        self._batch_add_enabled_entities()
+        self._force_next_poll = self._force_next_poll or force
+        await self.async_request_refresh()
+
+    @property
+    def _automatic_polls_off(self) -> bool:
+        """Whether only an explicit request may read the vehicle.
+
+        Returns:
+            True when polling is disabled or webhooks feed this vehicle.
+        """
+        return (
+            self.entry.pref_disable_polling
+            or CONF_APPLICATION_MANAGEMENT_TOKEN in self.entry.data
+        )
 
     def is_scope_enabled(
         self, sensor_key: EntityDescriptionKey | str, *, verbose: bool = False
@@ -1125,14 +1157,13 @@ class SmartcarVehicleCoordinator(DataUpdateCoordinator):
         means that during config entry setup, platform initialization needs to
         occur before the first refresh or the entity registry will be empty.)
         """
-        if self.batch_requests:
-            return
-        if (
-            self.entry.pref_disable_polling
-            or CONF_APPLICATION_MANAGEMENT_TOKEN in self.entry.data
-        ):
+        if self.batch_requests or self._automatic_polls_off:
             return
 
+        self._batch_add_enabled_entities()
+
+    def _batch_add_enabled_entities(self) -> None:
+        """Add every enabled entity's datapoint to the next update batch."""
         entities: list[er.RegistryEntry] = er.async_entries_for_config_entry(
             er.async_get(self.hass), self.entry.entry_id
         )
@@ -1185,6 +1216,7 @@ class SmartcarVehicleCoordinator(DataUpdateCoordinator):
         """
 
         batch_requests = self._batch_process()
+        force, self._force_next_poll = self._force_next_poll, False
 
         # the batch machinery is v2 only: v3 reads every signal in one request
         # and cannot select a subset, so the requested keys decide only whether
@@ -1224,7 +1256,7 @@ class SmartcarVehicleCoordinator(DataUpdateCoordinator):
         # the allowance is per vehicle per month and is shared with commands.
         # stopping short of the ceiling keeps the reserve available for a lock
         # or a charge stop, which matter more than one more reading.
-        if not self.budget_allows_poll():
+        if not force and not self.budget_allows_poll():
             _LOGGER.warning(
                 "Coordinator %s: skipping scheduled poll, the vehicle has used "
                 "%s of its %s calls this period and %s are reserved for "
