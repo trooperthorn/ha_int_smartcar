@@ -1,4 +1,20 @@
 # serializer version: 1
+# name: test_limited_scopes[enabled_entities0-enabled_scopes0-vw_id_4][binary_sensor.vw_id_4_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'age': '2025-05-09T15:40:57+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      'fetched_at': '2025-05-09T17:27:26.712000+00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.vw_id_4_battery_low',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
+  })
+# ---
 # name: test_limited_scopes[enabled_entities0-enabled_scopes0-vw_id_4][device]
   DeviceRegistryEntrySnapshot({
     'area_id': None,
@@ -283,6 +299,40 @@
       'unique_id': 'VIWP1AB29P15LA85784N_last_webhook_received',
       'unit_of_measurement': None,
     }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': None,
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('smartcar', 'VIWP1AB29P15LA85784N')]>,
+      'disabled_by': None,
+      'domain': 'binary_sensor',
+      'entity_category': None,
+      'entity_id': 'binary_sensor.vw_id_4_battery_low',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'options': dict({
+      }),
+      'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
+      'original_icon': None,
+      'original_name': 'Battery Low',
+      'platform': 'smartcar',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': None,
+      'unique_id': 'VIWP1AB29P15LA85784N_battery_low',
+      'unit_of_measurement': None,
+    }),
   ])
 # ---
 # name: test_limited_scopes[enabled_entities0-enabled_scopes0-vw_id_4][sensor.vw_id_4_api_calls_remaining]
@@ -509,6 +559,20 @@
         'year': 'Year for mock_vehicle_id_1',
       }),
     }),
+  })
+# ---
+# name: test_standard_setup[unknown_make][binary_sensor.smartcar_784n_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Smartcar 784N Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.smartcar_784n_battery_low',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
   })
 # ---
 # name: test_standard_setup[unknown_make][binary_sensor.smartcar_784n_cabin_hvac_active]
@@ -1507,6 +1571,40 @@
       'unique_id': 'VIWP1AB29P15LA85784N_climate',
       'unit_of_measurement': None,
     }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': None,
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('smartcar', 'VIWP1AB29P15LA85784N')]>,
+      'disabled_by': None,
+      'domain': 'binary_sensor',
+      'entity_category': None,
+      'entity_id': 'binary_sensor.smartcar_784n_battery_low',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'options': dict({
+      }),
+      'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
+      'original_icon': None,
+      'original_name': 'Battery Low',
+      'platform': 'smartcar',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': None,
+      'unique_id': 'VIWP1AB29P15LA85784N_battery_low',
+      'unit_of_measurement': None,
+    }),
   ])
 # ---
 # name: test_standard_setup[unknown_make][lock.smartcar_784n_door_lock]
@@ -1801,6 +1899,22 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'unavailable',
+  })
+# ---
+# name: test_standard_setup[vw_id_4][binary_sensor.vw_id_4_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'age': '2025-05-09T15:40:57+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      'fetched_at': '2025-05-09T17:27:26.712000+00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.vw_id_4_battery_low',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
   })
 # ---
 # name: test_standard_setup[vw_id_4][binary_sensor.vw_id_4_cabin_hvac_active]
@@ -2802,6 +2916,40 @@
       'unique_id': 'VIWP1AB29P15LA85784N_climate',
       'unit_of_measurement': None,
     }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': None,
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('smartcar', 'VIWP1AB29P15LA85784N')]>,
+      'disabled_by': None,
+      'domain': 'binary_sensor',
+      'entity_category': None,
+      'entity_id': 'binary_sensor.vw_id_4_battery_low',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'options': dict({
+      }),
+      'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
+      'original_icon': None,
+      'original_name': 'Battery Low',
+      'platform': 'smartcar',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': None,
+      'unique_id': 'VIWP1AB29P15LA85784N_battery_low',
+      'unit_of_measurement': None,
+    }),
   ])
 # ---
 # name: test_standard_setup[vw_id_4][lock.vw_id_4_door_lock]
@@ -3130,6 +3278,20 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'unavailable',
+  })
+# ---
+# name: test_standard_setup_with_all_entities[unknown_make-v2][binary_sensor.smartcar_784n_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Smartcar 784N Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.smartcar_784n_battery_low',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
   })
 # ---
 # name: test_standard_setup_with_all_entities[unknown_make-v2][binary_sensor.smartcar_784n_cabin_hvac_active]
@@ -6093,6 +6255,40 @@
       'unique_id': 'VIWP1AB29P15LA85784N_climate',
       'unit_of_measurement': None,
     }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': None,
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('smartcar', 'VIWP1AB29P15LA85784N')]>,
+      'disabled_by': None,
+      'domain': 'binary_sensor',
+      'entity_category': None,
+      'entity_id': 'binary_sensor.smartcar_784n_battery_low',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'options': dict({
+      }),
+      'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
+      'original_icon': None,
+      'original_name': 'Battery Low',
+      'platform': 'smartcar',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': None,
+      'unique_id': 'VIWP1AB29P15LA85784N_battery_low',
+      'unit_of_measurement': None,
+    }),
   ])
 # ---
 # name: test_standard_setup_with_all_entities[unknown_make-v2][lock.smartcar_784n_door_lock]
@@ -6773,6 +6969,22 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'unavailable',
+  })
+# ---
+# name: test_standard_setup_with_all_entities[unknown_make-v3][binary_sensor.smartcar_784n_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'age': '2026-06-29T23:55:53+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      'fetched_at': '2026-06-30T00:03:53.743000+00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Smartcar 784N Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.smartcar_784n_battery_low',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
   })
 # ---
 # name: test_standard_setup_with_all_entities[unknown_make-v3][binary_sensor.smartcar_784n_cabin_hvac_active]
@@ -9687,6 +9899,40 @@
       'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09_is_steering_heater_active',
       'unit_of_measurement': None,
     }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': None,
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('smartcar', 'a1d50709-3502-4faa-ba43-a5c7565e6a09')]>,
+      'disabled_by': None,
+      'domain': 'binary_sensor',
+      'entity_category': None,
+      'entity_id': 'binary_sensor.smartcar_784n_battery_low',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'options': dict({
+      }),
+      'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
+      'original_icon': None,
+      'original_name': 'Battery Low',
+      'platform': 'smartcar',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': None,
+      'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09_battery_low',
+      'unit_of_measurement': None,
+    }),
   ])
 # ---
 # name: test_standard_setup_with_all_entities[unknown_make-v3][lock.smartcar_784n_door_lock]
@@ -10364,6 +10610,22 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'unavailable',
+  })
+# ---
+# name: test_standard_setup_with_all_entities[vw_id_4-v2][binary_sensor.vw_id_4_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'age': '2025-05-09T15:40:57+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      'fetched_at': '2025-05-09T17:27:26.712000+00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.vw_id_4_battery_low',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
   })
 # ---
 # name: test_standard_setup_with_all_entities[vw_id_4-v2][binary_sensor.vw_id_4_cabin_hvac_active]
@@ -13330,6 +13592,40 @@
       'unique_id': 'VIWP1AB29P15LA85784N_climate',
       'unit_of_measurement': None,
     }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': None,
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('smartcar', 'VIWP1AB29P15LA85784N')]>,
+      'disabled_by': None,
+      'domain': 'binary_sensor',
+      'entity_category': None,
+      'entity_id': 'binary_sensor.vw_id_4_battery_low',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'options': dict({
+      }),
+      'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
+      'original_icon': None,
+      'original_name': 'Battery Low',
+      'platform': 'smartcar',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': None,
+      'unique_id': 'VIWP1AB29P15LA85784N_battery_low',
+      'unit_of_measurement': None,
+    }),
   ])
 # ---
 # name: test_standard_setup_with_all_entities[vw_id_4-v2][lock.vw_id_4_door_lock]
@@ -14006,6 +14302,22 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'unavailable',
+  })
+# ---
+# name: test_standard_setup_with_all_entities[vw_id_4-v3][binary_sensor.vw_id_4_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'age': '2026-06-29T23:55:53+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      'fetched_at': '2026-06-30T00:03:53.743000+00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.vw_id_4_battery_low',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
   })
 # ---
 # name: test_standard_setup_with_all_entities[vw_id_4-v3][binary_sensor.vw_id_4_cabin_hvac_active]
@@ -16686,6 +16998,40 @@
       'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09_is_steering_heater_active',
       'unit_of_measurement': None,
     }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': None,
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('smartcar', 'a1d50709-3502-4faa-ba43-a5c7565e6a09')]>,
+      'disabled_by': None,
+      'domain': 'binary_sensor',
+      'entity_category': None,
+      'entity_id': 'binary_sensor.vw_id_4_battery_low',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'options': dict({
+      }),
+      'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
+      'original_icon': None,
+      'original_name': 'Battery Low',
+      'platform': 'smartcar',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': None,
+      'unique_id': 'a1d50709-3502-4faa-ba43-a5c7565e6a09_battery_low',
+      'unit_of_measurement': None,
+    }),
   ])
 # ---
 # name: test_standard_setup_with_all_entities[vw_id_4-v3][lock.vw_id_4_door_lock]
@@ -17311,6 +17657,20 @@
     }),
     'context': <ANY>,
     'entity_id': 'binary_sensor.vw_id_4_battery_heater_active',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unavailable',
+  })
+# ---
+# name: test_update_errors[network_error-vw_id_4][binary_sensor.vw_id_4_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.vw_id_4_battery_low',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
@@ -20271,6 +20631,40 @@
       'unique_id': 'VIWP1AB29P15LA85784N_climate',
       'unit_of_measurement': None,
     }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': None,
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('smartcar', 'VIWP1AB29P15LA85784N')]>,
+      'disabled_by': None,
+      'domain': 'binary_sensor',
+      'entity_category': None,
+      'entity_id': 'binary_sensor.vw_id_4_battery_low',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'options': dict({
+      }),
+      'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
+      'original_icon': None,
+      'original_name': 'Battery Low',
+      'platform': 'smartcar',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': None,
+      'unique_id': 'VIWP1AB29P15LA85784N_battery_low',
+      'unit_of_measurement': None,
+    }),
   ])
 # ---
 # name: test_update_errors[network_error-vw_id_4][lock.vw_id_4_door_lock]
@@ -20926,6 +21320,20 @@
     }),
     'context': <ANY>,
     'entity_id': 'binary_sensor.vw_id_4_battery_heater_active',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unavailable',
+  })
+# ---
+# name: test_update_errors[network_proxy_response-vw_id_4][binary_sensor.vw_id_4_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.vw_id_4_battery_low',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
@@ -23886,6 +24294,40 @@
       'unique_id': 'VIWP1AB29P15LA85784N_climate',
       'unit_of_measurement': None,
     }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': None,
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('smartcar', 'VIWP1AB29P15LA85784N')]>,
+      'disabled_by': None,
+      'domain': 'binary_sensor',
+      'entity_category': None,
+      'entity_id': 'binary_sensor.vw_id_4_battery_low',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'options': dict({
+      }),
+      'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
+      'original_icon': None,
+      'original_name': 'Battery Low',
+      'platform': 'smartcar',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': None,
+      'unique_id': 'VIWP1AB29P15LA85784N_battery_low',
+      'unit_of_measurement': None,
+    }),
   ])
 # ---
 # name: test_update_errors[network_proxy_response-vw_id_4][lock.vw_id_4_door_lock]
@@ -24541,6 +24983,20 @@
     }),
     'context': <ANY>,
     'entity_id': 'binary_sensor.vw_id_4_battery_heater_active',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unavailable',
+  })
+# ---
+# name: test_update_errors[server_error-vw_id_4][binary_sensor.vw_id_4_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.vw_id_4_battery_low',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
@@ -27501,6 +27957,40 @@
       'unique_id': 'VIWP1AB29P15LA85784N_climate',
       'unit_of_measurement': None,
     }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': None,
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('smartcar', 'VIWP1AB29P15LA85784N')]>,
+      'disabled_by': None,
+      'domain': 'binary_sensor',
+      'entity_category': None,
+      'entity_id': 'binary_sensor.vw_id_4_battery_low',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'options': dict({
+      }),
+      'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
+      'original_icon': None,
+      'original_name': 'Battery Low',
+      'platform': 'smartcar',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': None,
+      'unique_id': 'VIWP1AB29P15LA85784N_battery_low',
+      'unit_of_measurement': None,
+    }),
   ])
 # ---
 # name: test_update_errors[server_error-vw_id_4][lock.vw_id_4_door_lock]
@@ -28156,6 +28646,20 @@
     }),
     'context': <ANY>,
     'entity_id': 'binary_sensor.vw_id_4_battery_heater_active',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unavailable',
+  })
+# ---
+# name: test_update_errors[unauthorized-vw_id_4][binary_sensor.vw_id_4_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.vw_id_4_battery_low',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
@@ -31114,6 +31618,40 @@
       'supported_features': 0,
       'translation_key': None,
       'unique_id': 'VIWP1AB29P15LA85784N_climate',
+      'unit_of_measurement': None,
+    }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': None,
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('smartcar', 'VIWP1AB29P15LA85784N')]>,
+      'disabled_by': None,
+      'domain': 'binary_sensor',
+      'entity_category': None,
+      'entity_id': 'binary_sensor.vw_id_4_battery_low',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'options': dict({
+      }),
+      'original_device_class': <BinarySensorDeviceClass.BATTERY: 'battery'>,
+      'original_icon': None,
+      'original_name': 'Battery Low',
+      'platform': 'smartcar',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': None,
+      'unique_id': 'VIWP1AB29P15LA85784N_battery_low',
       'unit_of_measurement': None,
     }),
   ])

@@ -580,6 +580,11 @@ DATAPOINT_ENTITY_KEY_MAP = {
     ),
 }
 
+# battery low compares the same state of charge against the user's threshold.
+DATAPOINT_ENTITY_KEY_MAP[EntityDescriptionKey.BATTERY_LOW] = DATAPOINT_ENTITY_KEY_MAP[
+    EntityDescriptionKey.BATTERY_LEVEL
+]
+
 DATAPOINT_STORAGE_KEY_V2_MAP = {
     storage_key_v2: tuple(
         datapoint

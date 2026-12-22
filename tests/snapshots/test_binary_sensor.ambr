@@ -27,6 +27,22 @@
     'state': 'unavailable',
   })
 # ---
+# name: test_webhook_update[vehicle_state_all-byd_seal-binary_sensor][binary_sensor.byd_seal_u_dm_i_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'age': '2026-01-09T00:53:21+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      'fetched_at': '2026-01-09T00:53:29.852000+00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'BYD Seal U Dm-i Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.byd_seal_u_dm_i_battery_low',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
+  })
+# ---
 # name: test_webhook_update[vehicle_state_all-byd_seal-binary_sensor][binary_sensor.byd_seal_u_dm_i_cabin_hvac_active]
   StateSnapshot({
     'attributes': ReadOnlyDict({
@@ -442,6 +458,22 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'unavailable',
+  })
+# ---
+# name: test_webhook_update[vehicle_state_all-jaguar_ipace-binary_sensor][binary_sensor.jaguar_i_pace_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'age': '2025-12-08T01:34:15+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      'fetched_at': '2025-12-08T01:34:24.453000+00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'JAGUAR I-PACE Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.jaguar_i_pace_battery_low',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
   })
 # ---
 # name: test_webhook_update[vehicle_state_all-jaguar_ipace-binary_sensor][binary_sensor.jaguar_i_pace_cabin_hvac_active]
@@ -895,6 +927,22 @@
     'state': 'unavailable',
   })
 # ---
+# name: test_webhook_update[vehicle_state_all-polestar_2-binary_sensor][binary_sensor.polestar_polestar_2_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'age': '2026-02-01T09:25:33+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      'fetched_at': '2026-02-01T09:25:43.244000+00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'POLESTAR Polestar 2 Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.polestar_polestar_2_battery_low',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
+  })
+# ---
 # name: test_webhook_update[vehicle_state_all-polestar_2-binary_sensor][binary_sensor.polestar_polestar_2_cabin_hvac_active]
   StateSnapshot({
     'attributes': ReadOnlyDict({
@@ -1342,6 +1390,22 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'unavailable',
+  })
+# ---
+# name: test_webhook_update[vehicle_state_all-vw_id_4-binary_sensor][binary_sensor.vw_id_4_battery_low]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'age': '2025-09-18T23:30:33+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
+      'fetched_at': '2025-09-18T23:39:43.086000+00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'VW ID.4 Battery Low',
+    }),
+    'context': <ANY>,
+    'entity_id': 'binary_sensor.vw_id_4_battery_low',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
   })
 # ---
 # name: test_webhook_update[vehicle_state_all-vw_id_4-binary_sensor][binary_sensor.vw_id_4_cabin_hvac_active]

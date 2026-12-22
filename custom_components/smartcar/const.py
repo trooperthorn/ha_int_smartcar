@@ -97,6 +97,7 @@ class EntityDescriptionKey(StrEnum):
     CHARGING = auto()
     BATTERY_CAPACITY = auto()
     BATTERY_LEVEL = auto()
+    BATTERY_LOW = auto()
     BATTERY_HEATER_ACTIVE = auto()
     CHARGING_STATE = auto()
     ENGINE_OIL = auto()
@@ -157,6 +158,7 @@ class EntityDescriptionKey(StrEnum):
 
 DEFAULT_ENABLED_ENTITY_DESCRIPTION_KEYS = {
     EntityDescriptionKey.BATTERY_LEVEL,
+    EntityDescriptionKey.BATTERY_LOW,
     EntityDescriptionKey.CHARGING_STATE,
     EntityDescriptionKey.CHARGING,
     EntityDescriptionKey.DOOR_LOCK,
