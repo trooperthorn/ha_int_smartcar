@@ -256,21 +256,3 @@ def charge_transition_wants_poll(old_state: str | None, new_state: str | None) -
         return False
 
     return old_state != new_state
-
-
-def charge_wants_attention(
-    settings: PollSettings, battery_level: float | None, *, is_charging: bool | None
-) -> bool:
-    """Whether the charge state justifies a poll outside the schedule.
-
-    A vehicle actively charging below the threshold is the one case where the
-    answer changes usefully within the hour. A full, idle vehicle is the case
-    where it does not change at all, and where the schedule alone is plenty.
-
-    Returns:
-        True when the charge state is worth a call.
-    """
-    if not is_charging or battery_level is None:
-        return False
-
-    return battery_level < settings.low_battery

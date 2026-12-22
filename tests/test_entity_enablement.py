@@ -45,6 +45,7 @@ ID_BUZZ_SCOPES = [
 EXPECTED_ENABLED = {
     EntityDescriptionKey.BATTERY_CAPACITY,
     EntityDescriptionKey.BATTERY_LEVEL,
+    EntityDescriptionKey.BATTERY_LOW,
     EntityDescriptionKey.CHARGE_CHARGERATE,
     EntityDescriptionKey.CHARGE_LIMIT,
     EntityDescriptionKey.CHARGE_TIMETOCOMPLETE,

@@ -685,6 +685,7 @@ _SNAPSHOT_ORDER = {
             "is_rear_defroster_active",
             "is_steering_heater_active",
             "climate",
+            "battery_low",
         ]
     )
 }

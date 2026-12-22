@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 import logging
 import operator
+from typing import cast
 
 from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
@@ -51,6 +52,12 @@ SENSOR_TYPES: tuple[BinarySensorEntityDescription, ...] = (
         name="Charging Cable Plugged In",
         value_key_path="charge-ischargingcableconnected.value",
         device_class=BinarySensorDeviceClass.PLUG,
+    ),
+    SmartcarBinarySensorDescription(
+        key=EntityDescriptionKey.BATTERY_LOW,
+        name="Battery Low",
+        value_key_path="tractionbattery-stateofcharge.value",
+        device_class=BinarySensorDeviceClass.BATTERY,
     ),
     SmartcarBinarySensorDescription(
         key=EntityDescriptionKey.BATTERY_HEATER_ACTIVE,
@@ -354,7 +361,11 @@ async def async_setup_entry(  # noqa: RUF029
         entry.runtime_data.coordinators
     )
     entities = [
-        SmartcarBinarySensor(coordinator, description)
+        (
+            SmartcarBatteryLowBinarySensor
+            if description.key == EntityDescriptionKey.BATTERY_LOW
+            else SmartcarBinarySensor
+        )(coordinator, description)
         for coordinator in coordinators.values()
         for description in SENSOR_TYPES
         if coordinator.is_entity_supported(description.key, verbose=True)
@@ -371,3 +382,14 @@ class SmartcarBinarySensor(SmartcarEntity[bool, bool], BinarySensorEntity):
     @property
     def is_on(self) -> bool:
         return self._extract_value()
+
+
+class SmartcarBatteryLowBinarySensor(SmartcarBinarySensor):
+    """On when the state of charge is below the low battery option."""
+
+    @property
+    def is_on(self) -> bool:
+        # available is false without a reading. compare the rounded
+        # percentage the Battery sensor shows.
+        charge = cast("float", self._extract_raw_value())
+        return round(charge * 100) < self.coordinator.settings.low_battery

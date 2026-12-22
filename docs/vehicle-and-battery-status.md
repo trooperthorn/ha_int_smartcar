@@ -49,7 +49,7 @@ association rather than a per-page statement, and is `U-unver` per individual co
 
 | Signal code | Permission | Body | Units and enums | Entity key | ID. Buzz | Plan |
 | --- | --- | --- | --- | --- | --- | --- |
-| `tractionbattery-stateofcharge` | `read_battery` | `{value, unit}` | `percent` | `battery_level`, sensor, device class BATTERY, state class MEASUREMENT | yes | **enabled** |
+| `tractionbattery-stateofcharge` | `read_battery` | `{value, unit}` | `percent` | `battery_level`, sensor, device class BATTERY, state class MEASUREMENT; `battery_low`, binary sensor, device class BATTERY | yes | **enabled** |
 | `tractionbattery-range` | `read_battery` | `{value, type, additionalValues[], unit}` | `km`. `type` is `DEFAULT`; each `additionalValues[].type` is `IDEAL_CONDITIONS`, `ESTIMATED` or `RATED`. `value` is the best real-world estimate | `range`, sensor, device class DISTANCE | yes | not in the 9 |
 | `tractionbattery-nominalcapacity` | `read_battery` | **`{source, capacity, availableCapacities[], unit}`** | `kWh`. `source` is `SMARTCAR` or `USER_SELECTED`. `availableCapacities[]` entries are `{capacity, description}` | `battery_capacity`, sensor, device class ENERGY_STORAGE | yes | not in the 9 |
 | `tractionbattery-isheateractive` | `read_battery` | `{value}` boolean | | `battery_heater_active`, binary sensor | no | not in the 9 |
@@ -65,6 +65,12 @@ Three traps in three rows.
 `S-spec`. One of the two is wrong, and which one is `U-unver` until a real payload
 is seen. The coordinator does carry a divide-by-100 normalisation path for
 percent-united bodies, so the two may meet in the middle.
+
+**`battery_low` is the same reading against a threshold.** It is on while the
+rounded percentage the Battery sensor shows is below **Treat the battery as low
+below this percentage** in the polling options (default 30). It reads the
+stored value, so it costs no API call and is exactly as fresh as the Battery
+sensor. It is meant for automations such as "battery low and not plugged in".
 
 **`nominalcapacity` reads `.capacity`, not `.value`.** It is the only scalar signal
 in the API that breaks the pattern, and `DATAPOINT_ENTITY_KEY_MAP` handles it
@@ -235,7 +241,7 @@ for the cases where the vehicle has said nothing: a v2 entry, an entry with
 polling disabled, or a capability read that failed. A transient failure must
 not decide what a user sees.
 
-On this ID. Buzz the store holds 25 signals, and that yields 31 enabled
+On this ID. Buzz the store holds 25 signals, and that yields 32 enabled
 entities plus the four meta entities, in place of the 21 the static list gave
 `L-log`.
 

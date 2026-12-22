@@ -54,7 +54,6 @@ from custom_components.smartcar.polling import (
     PollSettings,
     anyone_away,
     charge_transition_wants_poll,
-    charge_wants_attention,
     is_away,
     presence_transition_wants_poll,
     resolve_settings,
@@ -255,28 +254,6 @@ def test_anyone_away_ignores_missing_entities(hass: HomeAssistant) -> None:
 
     assert anyone_away(hass, ["person.sean"]) is True
     assert anyone_away(hass, ["person.gone"]) is False
-
-
-@pytest.mark.parametrize(
-    ("level", "charging", "expected"),
-    [
-        (20, True, True),
-        (80, True, False),
-        (20, False, False),
-        (None, True, False),
-    ],
-    ids=["charging_low", "charging_high", "idle_low", "unknown_level"],
-)
-def test_charge_state_worth_a_call(
-    level: float | None, charging: bool, expected: bool
-) -> None:
-    """Only a vehicle charging below the threshold changes usefully by the hour.
-
-    A full idle car is the case where more polling buys nothing at all.
-    """
-    settings = PollSettings(low_battery=30)
-
-    assert charge_wants_attention(settings, level, is_charging=charging) is expected
 
 
 @pytest.mark.parametrize(
